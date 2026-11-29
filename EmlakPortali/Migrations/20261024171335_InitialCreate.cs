@@ -1,4 +1,17 @@
-﻿using System;
+﻿/*
+  BU DOSYA NE İŞE YARAR? (Migrations/20261024171335_InitialCreate.cs — CODE-FIRST TABLO PLANI)
+  --------------------------------------------------------------------------------------------
+  - Bu dosyayı yazılımcı elle yazmaz! Models klasöründeki C# sınıflarımızı yazdıktan sonra
+    terminalde "dotnet ef migrations add InitialCreate" (veya Visual Studio'da add-migration)
+    komutunu çalıştırdığımızda Entity Framework Core bu dosyayı OTOMATİK üretir.
+  - Baştaki 20261024171335 sayısı dosyanın oluşturulduğu tarih/saattir.
+  - İçinde 2 ana metot vardır:
+      1) Up(): "update-database" (veya proje açılışındaki MigrateAsync) çalışınca SQL Server'da
+         8 tablomuzu (Properties, Categories, Cities, Districts, Features, PropertyFeatures,
+         Inquiries, AppUsers) ve aralarındaki bağlantıları (Foreign Key) otomatik oluşturur.
+      2) Down(): Gerekirse bu adımı geri alıp oluşturulan tabloları temizler.
+*/
+using System;
 using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
