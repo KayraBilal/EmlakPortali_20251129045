@@ -1,3 +1,12 @@
+@*
+  BU DOSYA NE İŞE YARAR? (Admin/Inquiries.cshtml — Müşteri Talepleri)
+  -------------------------------------------------------------------
+  Vitrin tarafında (Home/Details) bir ilana bakıp "Bilgi / Randevu Talep Formu" gönderen
+  müşterilerin mesajlarının düştüğü gelen kutusu sayfasıdır.
+  - Müşterinin adı, telefonu, e-postası, hangi ilanla ilgilendiği ve mesajı görünür.
+  - En sağdaki "Okundu" aç/kapa anahtarı AJAX ile (ToggleInquiryReadAjax) çalışır;
+    tıklayınca sayfa yenilenmeden mesajı okundu/okunmadı olarak veritabanına kaydeder.
+*@
 @model List<Inquiry>
 @{
     ViewData["Title"] = "Müşteri Talepleri ve Randevu Mesajları";

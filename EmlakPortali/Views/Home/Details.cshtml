@@ -1,3 +1,11 @@
+@*
+  BU DOSYA NE İŞE YARAR? (Home/Details.cshtml — Vitrin İlan Detay ve Başvuru)
+  ---------------------------------------------------------------------------
+  Ziyaretçi vitrindeki (Home/Index) bir ilan kartının "Detay & Başvuru" butonuna tıklayınca açılır.
+  - Sol tarafta ilanın büyük fotoğrafı, fiyatı, adresi, açıklaması ve donanım özellikleri görünür.
+  - Sağ tarafta "Danışman İletişim & Randevu" formu bulunur; ziyaretçi bu formu doldurup
+    gönderdiğinde HomeController -> SendInquiry çalışır ve talep Admin/Inquiries ekranına düşer.
+*@
 @model Property
 @{
     Layout = "_Layout";

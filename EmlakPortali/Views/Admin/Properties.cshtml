@@ -1,3 +1,16 @@
+@*
+  BU DOSYA NE İŞE YARAR? (Admin/Properties.cshtml — Emlak İlanları Listesi)
+  -------------------------------------------------------------------------
+  Sistemdeki bütün emlak ilanlarının alt alta tablo halinde listelendiği ana yönetim sayfasıdır.
+  - En üstte arama çubuğu, Kategori ve Satılık/Kiralık filtreleme kutuları vardır.
+  - Tablodaki her satırda ilanın fotoğrafı, kodu, kategorisi, il/ilçesi, m² ve fiyatı görünür.
+  - AJAX BUTONLARI (En alttaki @section Scripts kısmında çalışır):
+      1) "Yayında" aç/kapa anahtarına basınca sayfa yenilenmeden (F5 olmadan) arka planda
+         AdminController -> TogglePropertyStatusAjax çalışır ve ilanı yayına alır veya pasif yapar.
+      2) "Vitrin" anahtarına basınca sayfa yenilenmeden TogglePropertyFeaturedAjax çalışır.
+      3) Kırmızı "Sil" butonuna basınca sayfa yenilenmeden DeletePropertyAjax çalışır ve
+         satır veritabanından silinip ekrandan kaybolur.
+*@
 @model List<Property>
 @{
     ViewData["Title"] = "Emlak İlanları Yönetimi";

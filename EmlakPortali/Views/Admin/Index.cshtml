@@ -1,3 +1,13 @@
+@*
+  BU DOSYA NE İŞE YARAR? (Admin/Index.cshtml — Dashboard / Genel Bakış)
+  ---------------------------------------------------------------------
+  Yönetim paneline giriş yapınca karşına ilk çıkan ANA ÖZET EKRANIDIR.
+  (Arabadaki gösterge paneli gibi düşün: tek bakışta sitede ne var ne yok gösterir.)
+  - En üstte 4 renkli özet kutusu vardır: Toplam İlan, Satılık/Kiralık, Portföy Değeri, Müşteri Talepleri.
+  - Sol altta son eklenen ilanların kısa tablosu bulunur (Yayında aç/kapa anahtarı AJAX ile çalışır).
+  - Sağ tarafta kategorilerde kaçar ilan olduğu ve müşterilerden gelen son mesajlar listelenir.
+  Bu sayfa AdminController -> Index() metodu tarafından açılır ve DashboardViewModel verisi alır.
+*@
 @model DashboardViewModel
 @{
     ViewData["Title"] = "Yönetim Paneli (Dashboard)";

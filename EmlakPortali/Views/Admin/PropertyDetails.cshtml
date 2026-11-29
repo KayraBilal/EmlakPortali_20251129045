@@ -1,3 +1,11 @@
+@*
+  BU DOSYA NE İŞE YARAR? (Admin/PropertyDetails.cshtml — İlan Detay Sayfası)
+  --------------------------------------------------------------------------
+  İlan tablosundaki "Göz (Detay)" butonuna tıklayınca açılan salt okunur inceleme ekranıdır.
+  Seçilen tek bir ilanın büyük fotoğrafı, fiyatı, danışman bilgisi, adresi, tüm teknik
+  özellikleri (m², oda, bina yaşı, ısıtma) ve donanım etiketleri burada özetlenir.
+  AdminController -> PropertyDetails(id) metodu tarafından açılır.
+*@
 @model Property
 @{
     ViewData["Title"] = "İlan Detayı: " + Model.ListingCode;

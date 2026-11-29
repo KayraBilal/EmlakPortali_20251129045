@@ -1,3 +1,12 @@
+@*
+  BU DOSYA NE İŞE YARAR? (_AdminLayout.cshtml)
+  --------------------------------------------
+  Yönetim panelinin SABİT DIŞ ÇERÇEVESİDİR (ana şablon).
+  Bütün admin sayfalarında hiç değişmeyen sol siyah menü, üstteki beyaz başlık çubuğu,
+  alttaki bilgi yazısı ve sağ altta çıkan bildirim kutusu bu dosyadadır.
+  Hangi admin sayfasına tıklarsan tıkla, o sayfanın içeriği ortadaki @RenderBody()
+  yazan boşluğa otomatik olarak yerleştirilir.
+*@
 @{
     var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "Index";
     var fullName = User.FindFirst("FullName")?.Value ?? User.Identity?.Name ?? "Yönetici";

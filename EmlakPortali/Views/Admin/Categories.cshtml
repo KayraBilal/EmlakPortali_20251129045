@@ -1,3 +1,12 @@
+@*
+  BU DOSYA NE İŞE YARAR? (Admin/Categories.cshtml — Kategori Yönetimi)
+  --------------------------------------------------------------------
+  Emlak kategorilerini (Konut, Villa, İş Yeri, Arsa, Yazlık vb.) yönettiğimiz sayfadır.
+  - Sol tarafta yeni kategori ekleme formu bulunur (AdminController -> CreateCategory).
+  - Sağ tarafta kayıtlı kategoriler ve içlerinde kaç ilan olduğu listelenir.
+  - "Düzenle" butonuna basınca sayfa içindeki pencere (Modal) açılır ve kategori adı/açıklaması güncellenir.
+  - İçinde ilan olmayan bir kategori "Sil" butonuyla veritabanından silinebilir.
+*@
 @model List<CategorySummaryViewModel>
 @{
     ViewData["Title"] = "Kategori Yönetimi";

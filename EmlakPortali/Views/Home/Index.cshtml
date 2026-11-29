@@ -1,3 +1,12 @@
+@*
+  BU DOSYA NE İŞE YARAR? (Home/Index.cshtml — Müşterinin Gördüğü Vitrin Ana Sayfası)
+  ----------------------------------------------------------------------------------
+  Yönetici olmayan normal bir ziyaretçi siteye girdiğinde gördüğü ana vitrin ekranıdır.
+  - Layout = "_Layout" satırı sayesinde admin sol menüsü yerine üst menülü vitrin şablonu açılır.
+  - Üstte ilan başlığı, kategori ve Satılık/Kiralık arama kutusu vardır.
+  - Altta sadece "Yayında (IsActive = true)" olan ilanlar fotoğraf kartları halinde listelenir.
+  HomeController -> Index() metodu tarafından açılır.
+*@
 @model List<Property>
 @{
     Layout = "_Layout";

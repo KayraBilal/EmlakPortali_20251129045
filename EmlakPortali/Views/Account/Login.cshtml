@@ -1,3 +1,11 @@
+@*
+  BU DOSYA NE İŞE YARAR? (Account/Login.cshtml)
+  ---------------------------------------------
+  Normal yönetici giriş ekranıdır (admin / 123456 yazdığımız sayfa).
+  Layout = null olduğu için sol menülü panelin içinde açılmaz, kendi başına tam ekran açılır.
+  Giriş butonuna basıldığında bilgiler AccountController -> Login (POST) metoduna gider,
+  doğruysa tarayıcıya Cookie (giriş bileti) verilir ve yönetim paneli açılır.
+*@
 @model LoginViewModel
 @{
     Layout = null;

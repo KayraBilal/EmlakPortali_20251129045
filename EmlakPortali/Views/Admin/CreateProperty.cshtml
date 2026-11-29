@@ -1,3 +1,15 @@
+@*
+  BU DOSYA NE İŞE YARAR? (Admin/CreateProperty.cshtml — Yeni İlan Ekleme)
+  -----------------------------------------------------------------------
+  Sisteme sıfırdan yeni bir emlak ilanı eklemek için kullanılan form sayfasıdır.
+  - İlan başlığı, fiyat, m², oda sayısı, kategori, adres ve açıklama kutuları buradadır.
+  - Bilgisayardan fotoğraf yükleme (ImageFile) veya internetten görsel linki girme alanı vardır.
+  - En altta otopark, asansör, havuz gibi donanım özellikleri kutucuk (checkbox) olarak seçilir.
+  - AJAX ÖZELLİĞİ (En alttaki script): "İl" kutusundan başka bir şehir seçtiğinde (örn. Ankara),
+    sayfa yenilenmeden AdminController -> GetDistrictsByCityAjax çalışır ve "İlçe" kutusunu
+    sadece o şehrin ilçeleriyle (Çankaya, Gölbaşı vb.) otomatik doldurur.
+  - Kaydet'e basınca form AdminController -> CreateProperty (POST) metoduna gönderilir.
+*@
 @model PropertyFormViewModel
 @{
     ViewData["Title"] = "Yeni Emlak İlanı Ekle";

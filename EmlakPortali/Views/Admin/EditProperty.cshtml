@@ -1,3 +1,11 @@
+@*
+  BU DOSYA NE İŞE YARAR? (Admin/EditProperty.cshtml — İlan Düzenleme)
+  -------------------------------------------------------------------
+  Daha önce eklenmiş bir ilanın fiyatını, başlığını, fotoğrafını veya özelliklerini
+  değiştirmek için kullanılan sayfadır. CreateProperty ile neredeyse aynıdır; tek farkı
+  kutuların içinde o ilanın mevcut kayıtlı bilgilerinin dolu gelmesidir.
+  İl değişince ilçeler yine AJAX ile güncellenir. Kaydet'e basınca AdminController -> EditProperty (POST) çalışır.
+*@
 @model PropertyFormViewModel
 @{
     ViewData["Title"] = "İlan Düzenle: " + Model.ListingCode;

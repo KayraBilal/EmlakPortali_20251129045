@@ -1,3 +1,11 @@
+@*
+  BU DOSYA NE İŞE YARAR? (Admin/Features.cshtml — İlan Özellikleri)
+  -----------------------------------------------------------------
+  İlan eklerken kutucuk (checkbox) olarak seçilen donanım özelliklerini yönettiğimiz sayfadır
+  (örneğin: Kapalı Otopark, Asansör, 7/24 Güvenlik, Yüzme Havuzu, Akıllı Ev).
+  - Sol taraftan yeni özellik eklenir (AdminController -> CreateFeature).
+  - Sağ tarafta kayıtlı tüm özellikler gruplarıyla listelenir ve istenirse silinir.
+*@
 @model List<Feature>
 @{
     ViewData["Title"] = "İlan Özellikleri Yönetimi";
