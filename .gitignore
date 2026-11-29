@@ -1,0 +1,13 @@
+## Visual Studio ve .NET Geçici Dosyaları
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.db
+*.ldf
+*.mdf
+appsettings.Local.json

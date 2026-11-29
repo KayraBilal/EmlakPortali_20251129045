@@ -1,0 +1,79 @@
+@model Property
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="container py-4">
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+
+    <div class="mb-3">
+        <a asp-action="Index" class="text-decoration-none small"><i class="bi bi-arrow-left me-1"></i> Tüm İlanlara Dön</a>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+                <img src="@Model.ImageUrl" class="img-fluid rounded-4 mb-4 w-100" style="max-height:420px;object-fit:cover;" alt="@Model.Title" />
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+                    <div>
+                        <span class="badge bg-success me-1">@Model.ListingType</span>
+                        <span class="badge bg-dark font-monospace">@Model.ListingCode</span>
+                        <h4 class="fw-bold mt-2 mb-0">@Model.Title</h4>
+                        <p class="text-muted small mb-0"><i class="bi bi-geo-alt-fill text-danger me-1"></i> @Model.Address (@Model.City?.Name / @Model.District?.Name)</p>
+                    </div>
+                    <div class="fs-3 fw-bold text-success">@Model.Price.ToString("N0") ₺</div>
+                </div>
+
+                <hr />
+                <h6 class="fw-bold">İlan Açıklaması</h6>
+                <p class="text-secondary">@Model.Description</p>
+
+                <h6 class="fw-bold mt-4">Özellikler</h6>
+                <div class="d-flex flex-wrap gap-2">
+                    @foreach (var pf in Model.PropertyFeatures)
+                    {
+                        <span class="badge bg-light text-dark border px-3 py-2">
+                            <i class="bi @(pf.Feature?.IconClass ?? "bi-check2") text-success me-1"></i> @pf.Feature?.Name
+                        </span>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+                <h6 class="fw-bold mb-1">Danışman İletişim &amp; Randevu</h6>
+                <p class="small text-muted mb-3">@Model.AgentName • @Model.AgentPhone</p>
+
+                <form asp-action="SendInquiry" method="post">
+                    <input type="hidden" name="propertyId" value="@Model.Id" />
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold">Adınız Soyadınız</label>
+                        <input type="text" name="fullName" class="form-control form-control-sm" required />
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold">E-posta</label>
+                        <input type="email" name="email" class="form-control form-control-sm" required />
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold">Telefon</label>
+                        <input type="text" name="phone" class="form-control form-control-sm" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Mesajınız / Randevu Talebiniz</label>
+                        <textarea name="message" rows="3" class="form-control form-control-sm" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100 fw-semibold">Talep Gönder</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

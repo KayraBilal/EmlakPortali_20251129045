@@ -1,0 +1,214 @@
+@model PropertyFormViewModel
+@{
+    ViewData["Title"] = "Yeni Emlak İlanı Ekle";
+}
+
+<div class="card-modern p-4">
+    <div class="d-flex align-items-center justify-content-between border-bottom pb-3 mb-4">
+        <div>
+            <h5 class="fw-bold mb-1">Yeni Emlak İlanı Oluştur</h5>
+            <small class="text-muted">İlan bilgilerini doldurup kaydedebilirsiniz. İl seçildiğinde ilçeler otomatik yüklenir.</small>
+        </div>
+        <a asp-action="Properties" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left me-1"></i> İlan Listesine Dön
+        </a>
+    </div>
+
+    <form asp-action="CreateProperty" method="post" enctype="multipart/form-data">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+        <div class="row g-3">
+            <div class="col-md-3">
+                <label asp-for="ListingCode" class="form-label fw-semibold small"></label>
+                <input asp-for="ListingCode" class="form-control font-monospace bg-light" />
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Title" class="form-label fw-semibold small"></label>
+                <input asp-for="Title" class="form-control" placeholder="Örn: Kadıköy Moda'da Deniz Manzaralı 3+1 Daire" />
+                <span asp-validation-for="Title" class="text-danger small"></span>
+            </div>
+
+            <div class="col-md-3">
+                <label asp-for="ListingType" class="form-label fw-semibold small"></label>
+                <select asp-for="ListingType" class="form-select">
+                    <option value="Satılık">Satılık</option>
+                    <option value="Kiralık">Kiralık</option>
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <label asp-for="CategoryId" class="form-label fw-semibold small"></label>
+                <select asp-for="CategoryId" class="form-select">
+                    @foreach (var cat in Model.Categories)
+                    {
+                        <option value="@cat.Id">@cat.Name</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <label asp-for="CityId" class="form-label fw-semibold small">İl (AJAX Tetikleyici)</label>
+                <select asp-for="CityId" id="citySelect" class="form-select border-success">
+                    @foreach (var city in Model.Cities)
+                    {
+                        <option value="@city.Id">@city.Name (@city.PlateCode)</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <label asp-for="DistrictId" class="form-label fw-semibold small">İlçe (AJAX ile Yüklenir)</label>
+                <select asp-for="DistrictId" id="districtSelect" class="form-select border-success">
+                    @foreach (var dist in Model.Districts)
+                    {
+                        <option value="@dist.Id">@dist.Name</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <label asp-for="Price" class="form-label fw-semibold small"></label>
+                <div class="input-group">
+                    <input asp-for="Price" type="number" step="1000" class="form-control" placeholder="8500000" />
+                    <span class="input-group-text">₺</span>
+                </div>
+                <span asp-validation-for="Price" class="text-danger small"></span>
+            </div>
+
+            <div class="col-md-2">
+                <label asp-for="SquareMeters" class="form-label fw-semibold small"></label>
+                <input asp-for="SquareMeters" type="number" class="form-control" />
+                <span asp-validation-for="SquareMeters" class="text-danger small"></span>
+            </div>
+
+            <div class="col-md-2">
+                <label asp-for="RoomCount" class="form-label fw-semibold small"></label>
+                <select asp-for="RoomCount" class="form-select">
+                    <option value="1+1">1+1</option>
+                    <option value="2+1">2+1</option>
+                    <option value="3+1">3+1</option>
+                    <option value="4+1">4+1</option>
+                    <option value="5+2">5+2 Villa</option>
+                    <option value="Ticari Alan">Ticari Alan</option>
+                    <option value="Arsa Parseli">Arsa Parseli</option>
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <label asp-for="BuildingAge" class="form-label fw-semibold small"></label>
+                <input asp-for="BuildingAge" type="number" class="form-control" />
+            </div>
+
+            <div class="col-md-3">
+                <label asp-for="HeatingType" class="form-label fw-semibold small"></label>
+                <select asp-for="HeatingType" class="form-select">
+                    <option value="Doğalgaz (Kombi)">Doğalgaz (Kombi)</option>
+                    <option value="Yerden Isıtma">Yerden Isıtma</option>
+                    <option value="Merkezi (Pay Ölçer)">Merkezi (Pay Ölçer)</option>
+                    <option value="VRV / Klima">VRV / Klima</option>
+                    <option value="Yok">Yok</option>
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <label asp-for="FloorNumber" class="form-label fw-semibold small"></label>
+                <input asp-for="FloorNumber" class="form-control" placeholder="Örn: 4. Kat veya Müstakil" />
+            </div>
+
+            <div class="col-md-9">
+                <label asp-for="Address" class="form-label fw-semibold small"></label>
+                <input asp-for="Address" class="form-control" placeholder="Mahalle, cadde, sokak ve kapı numarası..." />
+                <span asp-validation-for="Address" class="text-danger small"></span>
+            </div>
+
+            <div class="col-md-12">
+                <label asp-for="Description" class="form-label fw-semibold small"></label>
+                <textarea asp-for="Description" rows="4" class="form-control" placeholder="İlanın tüm detaylarını, ulaşım ve cephe özelliklerini yazınız..."></textarea>
+                <span asp-validation-for="Description" class="text-danger small"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="ImageFile" class="form-label fw-semibold small"></label>
+                <input asp-for="ImageFile" type="file" accept="image/*" class="form-control" />
+                <small class="text-muted">Bilgisayarınızdan fotoğraf seçebilir veya sağdaki kutuya hazır görsel URL'si girebilirsiniz.</small>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="ImageUrl" class="form-label fw-semibold small"></label>
+                <input asp-for="ImageUrl" class="form-control" placeholder="https://images.unsplash.com/..." />
+            </div>
+
+            <div class="col-md-4">
+                <label asp-for="AgentName" class="form-label fw-semibold small"></label>
+                <input asp-for="AgentName" class="form-control" />
+            </div>
+
+            <div class="col-md-4">
+                <label asp-for="AgentPhone" class="form-label fw-semibold small"></label>
+                <input asp-for="AgentPhone" class="form-control" />
+            </div>
+
+            <div class="col-md-4 d-flex align-items-end gap-4 pb-2">
+                <div class="form-check form-switch">
+                    <input asp-for="IsActive" class="form-check-input" />
+                    <label asp-for="IsActive" class="form-check-label fw-semibold small"></label>
+                </div>
+                <div class="form-check form-switch">
+                    <input asp-for="IsFeatured" class="form-check-input" />
+                    <label asp-for="IsFeatured" class="form-check-label fw-semibold small"></label>
+                </div>
+            </div>
+
+            <!-- İLAN ÖZELLİKLERİ (ÇOKA-ÇOK SEÇİM) -->
+            <div class="col-12 mt-3">
+                <label class="form-label fw-bold small text-uppercase text-muted">İlan Donanım ve Konum Özellikleri</label>
+                <div class="row g-2 bg-light p-3 rounded-3 border">
+                    @foreach (var feat in Model.AvailableFeatures)
+                    {
+                        <div class="col-sm-6 col-md-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="SelectedFeatureIds" value="@feat.Id" id="feat_@feat.Id" />
+                                <label class="form-check-label small" for="feat_@feat.Id">
+                                    <i class="bi @feat.IconClass text-success me-1"></i> @feat.Name
+                                    <span class="text-muted" style="font-size:0.72rem;">(@feat.GroupName)</span>
+                                </label>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-top d-flex justify-content-end gap-2">
+            <a asp-action="Properties" class="btn btn-light border px-4">İptal</a>
+            <button type="submit" class="btn btn-success fw-semibold px-5">
+                <i class="bi bi-check2-circle me-1"></i> İlanı Veritabanına Kaydet
+            </button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        // AJAX ile İl Seçildiğinde İlçeleri Dinamik Getir
+        $('#citySelect').on('change', function () {
+            const cityId = $(this).val();
+            const $dist = $('#districtSelect');
+            $dist.html('<option value="">Yükleniyor...</option>');
+
+            $.ajax({
+                url: '@Url.Action("GetDistrictsByCityAjax", "Admin")',
+                type: 'GET',
+                data: { cityId: cityId },
+                success: function (list) {
+                    $dist.empty();
+                    $.each(list, function (i, item) {
+                        $dist.append($('<option>', { value: item.id, text: item.name }));
+                    });
+                    showAjaxToast('Seçilen ile ait ' + list.length + ' ilçe AJAX ile yüklendi.', true);
+                }
+            });
+        });
+    </script>
+}

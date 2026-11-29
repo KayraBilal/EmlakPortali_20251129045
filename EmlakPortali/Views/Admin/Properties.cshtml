@@ -1,0 +1,182 @@
+@model List<Property>
+@{
+    ViewData["Title"] = "Emlak İlanları Yönetimi";
+    var categories = ViewBag.Categories as List<Category> ?? new List<Category>();
+}
+
+<!-- FİLTRE VE ARAMA BARI -->
+<div class="card-modern p-3.5 mb-4">
+    <form method="get" asp-action="Properties" class="row g-2 align-items-center p-2">
+        <div class="col-md-4">
+            <div class="input-group">
+                <span class="input-group-text bg-light"><i class="bi bi-search"></i></span>
+                <input type="text" name="search" value="@ViewBag.Search" class="form-control" placeholder="İlan No, başlık veya adres ara..." />
+            </div>
+        </div>
+        <div class="col-md-3">
+            <select name="categoryId" class="form-select">
+                <option value="">-- Tüm Kategoriler --</option>
+                @foreach (var cat in categories)
+                {
+                    if (ViewBag.SelectedCategory != null && (int)ViewBag.SelectedCategory == cat.Id)
+                    {
+                        <option value="@cat.Id" selected>@cat.Name</option>
+                    }
+                    else
+                    {
+                        <option value="@cat.Id">@cat.Name</option>
+                    }
+                }
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select name="listingType" class="form-select">
+                <option value="">-- Tüm Türler --</option>
+                <option value="Satılık" selected="@(ViewBag.SelectedType as string == "Satılık")">Satılık</option>
+                <option value="Kiralık" selected="@(ViewBag.SelectedType as string == "Kiralık")">Kiralık</option>
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-primary flex-fill">
+                <i class="bi bi-funnel me-1"></i> Filtrele
+            </button>
+            <a asp-action="Properties" class="btn btn-outline-secondary">Sıfırla</a>
+            <a asp-action="CreateProperty" class="btn btn-success">
+                <i class="bi bi-plus-lg"></i> Yeni
+            </a>
+        </div>
+    </form>
+</div>
+
+<!-- İLAN TABLOSU -->
+<div class="card-modern p-4">
+    <div class="d-flex flex-wrap align-items-center justify-content-between mb-3 gap-2">
+        <div>
+            <h6 class="fw-bold mb-0">Kayıtlı Emlak Portföyü (@Model.Count İlan)</h6>
+            <small class="text-muted">
+                Durum, vitrin ve silme işlemleri sayfa yenilenmeden anlık olarak güncellenir.
+            </small>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light small text-uppercase text-muted">
+                <tr>
+                    <th>Fotoğraf</th>
+                    <th>İlan No &amp; Başlık</th>
+                    <th>Kategori</th>
+                    <th>Konum (İl / İlçe)</th>
+                    <th>m² / Oda</th>
+                    <th>Fiyat</th>
+                    <th class="text-center">Vitrin (AJAX)</th>
+                    <th class="text-center">Yayında (AJAX)</th>
+                    <th class="text-end">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr id="row_@item.Id">
+                        <td>
+                            <img src="@item.ImageUrl" alt="@item.Title" class="prop-thumb border shadow-sm" />
+                        </td>
+                        <td>
+                            <div class="fw-bold text-dark" style="max-width:260px;">@item.Title</div>
+                            <div class="d-flex align-items-center gap-1 mt-1">
+                                <span class="badge bg-dark font-monospace">@item.ListingCode</span>
+                                <span class="badge @(item.ListingType == "Satılık" ? "bg-success" : "bg-info text-dark")">@item.ListingType</span>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="badge bg-light text-dark border">
+                                <i class="bi @(item.Category?.IconClass ?? "bi-building") me-1 text-success"></i>
+                                @item.Category?.Name
+                            </span>
+                        </td>
+                        <td class="small">
+                            <div class="fw-semibold">@item.City?.Name</div>
+                            <div class="text-muted">@item.District?.Name</div>
+                        </td>
+                        <td class="small">
+                            <div><strong>@item.SquareMeters</strong> m²</div>
+                            <div class="text-muted">@item.RoomCount</div>
+                        </td>
+                        <td class="fw-bold text-success fs-6">
+                            @item.Price.ToString("N0") ₺
+                        </td>
+                        <td class="text-center">
+                            <div class="form-check form-switch d-inline-block">
+                                <input class="form-check-input ajax-featured-toggle" type="checkbox"
+                                       data-id="@item.Id" @(item.IsFeatured ? "checked" : "") style="cursor:pointer;transform:scale(1.2);" />
+                            </div>
+                        </td>
+                        <td class="text-center">
+                            <div class="form-check form-switch d-inline-block">
+                                <input class="form-check-input ajax-status-toggle" type="checkbox"
+                                       data-id="@item.Id" @(item.IsActive ? "checked" : "") style="cursor:pointer;transform:scale(1.2);" />
+                            </div>
+                        </td>
+                        <td class="text-end">
+                            <div class="btn-group btn-group-sm">
+                                <a asp-action="PropertyDetails" asp-route-id="@item.Id" class="btn btn-outline-secondary" title="İlan Detayı">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <a asp-action="EditProperty" asp-route-id="@item.Id" class="btn btn-outline-primary" title="Düzenle">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                                <button type="button" class="btn btn-outline-danger ajax-delete-btn" data-id="@item.Id" data-title="@item.Title" title="AJAX ile Sil">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // AJAX 1: Yayında / Pasif Değiştirme
+        $(document).on('change', '.ajax-status-toggle', function () {
+            const id = $(this).data('id');
+            $.post('@Url.Action("TogglePropertyStatusAjax", "Admin")', { id: id }, function (res) {
+                showAjaxToast(res.message, res.success);
+            });
+        });
+
+        // AJAX 2: Vitrin Durumu Değiştirme
+        $(document).on('change', '.ajax-featured-toggle', function () {
+            const id = $(this).data('id');
+            $.post('@Url.Action("TogglePropertyFeaturedAjax", "Admin")', { id: id }, function (res) {
+                showAjaxToast(res.message, res.success);
+            });
+        });
+
+        // AJAX 3: Sayfa Yenilenmeden İlan Silme
+        $(document).on('click', '.ajax-delete-btn', function () {
+            const id = $(this).data('id');
+            const title = $(this).data('title');
+            if (!confirm(`"${title}" başlıklı ilanı AJAX ile silmek istediğinize emin misiniz?`)) return;
+
+            $.ajax({
+                url: '@Url.Action("DeletePropertyAjax", "Admin")',
+                type: 'POST',
+                data: { id: id },
+                success: function (res) {
+                    if (res.success) {
+                        $('#row_' + id).fadeOut(350, function () { $(this).remove(); });
+                        showAjaxToast(res.message, true);
+                    } else {
+                        showAjaxToast(res.message, false);
+                    }
+                },
+                error: function () {
+                    showAjaxToast('Silme işlemi sırasında hata oluştu.', false);
+                }
+            });
+        });
+    </script>
+}

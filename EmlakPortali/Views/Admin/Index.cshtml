@@ -1,0 +1,198 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Yönetim Paneli (Dashboard)";
+}
+
+<!-- İSTATİSTİK KARTLARI -->
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="card stat-card bg-white p-3.5 h-100 border-start border-4 border-success">
+            <div class="p-3 d-flex align-items-center justify-content-between">
+                <div>
+                    <div class="text-muted small fw-semibold text-uppercase">Toplam Emlak İlanı</div>
+                    <h3 class="fw-bold mb-1 mt-1">@Model.TotalProperties</h3>
+                    <span class="badge bg-success-subtle text-success">@Model.ActiveProperties Aktif Yayında</span>
+                </div>
+                <div class="rounded-3 bg-success bg-opacity-10 text-success p-3 fs-3">
+                    <i class="bi bi-houses-fill"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="card stat-card bg-white p-3.5 h-100 border-start border-4 border-primary">
+            <div class="p-3 d-flex align-items-center justify-content-between">
+                <div>
+                    <div class="text-muted small fw-semibold text-uppercase">Satılık / Kiralık</div>
+                    <h3 class="fw-bold mb-1 mt-1">@Model.ForSaleCount / @Model.ForRentCount</h3>
+                    <span class="badge bg-primary-subtle text-primary">@Model.FeaturedCount Vitrin İlanı</span>
+                </div>
+                <div class="rounded-3 bg-primary bg-opacity-10 text-primary p-3 fs-3">
+                    <i class="bi bi-key-fill"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="card stat-card bg-white p-3.5 h-100 border-start border-4 border-warning">
+            <div class="p-3 d-flex align-items-center justify-content-between">
+                <div>
+                    <div class="text-muted small fw-semibold text-uppercase">Satılık Portföy Değeri</div>
+                    <h4 class="fw-bold mb-1 mt-1">@Model.TotalPortfolioValue.ToString("N0") ₺</h4>
+                    <span class="badge bg-warning-subtle text-dark">@Model.TotalCategories Emlak Kategorisi</span>
+                </div>
+                <div class="rounded-3 bg-warning bg-opacity-15 text-warning p-3 fs-3">
+                    <i class="bi bi-cash-stack"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="card stat-card bg-white p-3.5 h-100 border-start border-4 border-danger">
+            <div class="p-3 d-flex align-items-center justify-content-between">
+                <div>
+                    <div class="text-muted small fw-semibold text-uppercase">Müşteri Talepleri</div>
+                    <h3 class="fw-bold mb-1 mt-1">@Model.TotalInquiries</h3>
+                    <span class="badge bg-danger-subtle text-danger">@Model.UnreadInquiries Okunmamış Talep</span>
+                </div>
+                <div class="rounded-3 bg-danger bg-opacity-10 text-danger p-3 fs-3">
+                    <i class="bi bi-envelope-paper-heart-fill"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- SON EKLENEN İLANLAR VE HIZLI AJAX KONTROLÜ -->
+    <div class="col-lg-8">
+        <div class="card-modern p-4">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <div>
+                    <h6 class="fw-bold mb-0">Son Eklenen Emlak İlanları</h6>
+                    <small class="text-muted">Durum anahtarlarına tıklayarak sayfa yenilenmeden AJAX ile güncelleyebilirsiniz</small>
+                </div>
+                <a asp-action="Properties" class="btn btn-outline-primary btn-sm">Tüm İlanlar (@Model.TotalProperties)</a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light small text-uppercase text-muted">
+                        <tr>
+                            <th>Görsel</th>
+                            <th>İlan Bilgisi</th>
+                            <th>Kategori / Konum</th>
+                            <th>Fiyat</th>
+                            <th class="text-center">Yayında (AJAX)</th>
+                            <th class="text-end">İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.RecentProperties)
+                        {
+                            <tr>
+                                <td>
+                                    <img src="@item.ImageUrl" alt="@item.Title" class="prop-thumb border" />
+                                </td>
+                                <td>
+                                    <div class="fw-semibold text-dark text-truncate" style="max-width:220px;" title="@item.Title">@item.Title</div>
+                                    <span class="badge bg-secondary-subtle text-secondary font-monospace">@item.ListingCode</span>
+                                    <span class="badge @(item.ListingType == "Satılık" ? "bg-success-subtle text-success" : "bg-info-subtle text-info")">@item.ListingType</span>
+                                </td>
+                                <td class="small">
+                                    <div class="fw-medium">@item.Category?.Name</div>
+                                    <div class="text-muted">@item.City?.Name / @item.District?.Name</div>
+                                </td>
+                                <td class="fw-bold text-success">
+                                    @item.Price.ToString("N0") ₺
+                                </td>
+                                <td class="text-center">
+                                    <div class="form-check form-switch d-inline-block">
+                                        <input class="form-check-input ajax-status-toggle" type="checkbox" role="switch"
+                                               data-id="@item.Id" @(item.IsActive ? "checked" : "") style="cursor:pointer;transform:scale(1.2);" />
+                                    </div>
+                                </td>
+                                <td class="text-end">
+                                    <a asp-action="PropertyDetails" asp-route-id="@item.Id" class="btn btn-sm btn-light border" title="Detay">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a asp-action="EditProperty" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary" title="Düzenle">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- KATEGORİ DAĞILIMI VE SON MÜŞTERİ TALEPLERİ -->
+    <div class="col-lg-4">
+        <div class="card-modern p-4 mb-4">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <h6 class="fw-bold mb-0">Kategori Bazlı Portföy</h6>
+                <a asp-action="Categories" class="small text-decoration-none">Yönet</a>
+            </div>
+            <div class="list-group list-group-flush">
+                @foreach (var cat in Model.CategorySummaries)
+                {
+                    <div class="list-group-item px-0 d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="rounded-2 bg-light p-2 text-success"><i class="bi @cat.IconClass"></i></span>
+                            <div>
+                                <div class="fw-semibold small">@cat.Name</div>
+                                <div class="text-muted" style="font-size:0.75rem;">@cat.Description</div>
+                            </div>
+                        </div>
+                        <span class="badge bg-dark rounded-pill">@cat.PropertyCount ilan</span>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="card-modern p-4">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <h6 class="fw-bold mb-0">Son Gelen Müşteri Talepleri</h6>
+                <a asp-action="Inquiries" class="small text-decoration-none">Tümü</a>
+            </div>
+            @foreach (var inq in Model.RecentInquiries)
+            {
+                <div class="border-bottom pb-2 mb-2 small">
+                    <div class="d-flex justify-content-between">
+                        <span class="fw-semibold">@inq.FullName</span>
+                        <span class="text-muted" style="font-size:0.72rem;">@inq.CreatedAt.ToString("dd.MM HH:mm")</span>
+                    </div>
+                    <div class="text-muted text-truncate">@inq.Message</div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).on('change', '.ajax-status-toggle', function () {
+            const propId = $(this).data('id');
+            $.ajax({
+                url: '@Url.Action("TogglePropertyStatusAjax", "Admin")',
+                type: 'POST',
+                data: { id: propId },
+                success: function (res) {
+                    if (res.success) {
+                        showAjaxToast(res.message, true);
+                    } else {
+                        showAjaxToast(res.message, false);
+                    }
+                },
+                error: function () {
+                    showAjaxToast('Durum güncellenirken hata oluştu.', false);
+                }
+            });
+        });
+    </script>
+}

@@ -1,0 +1,136 @@
+@model List<CategorySummaryViewModel>
+@{
+    ViewData["Title"] = "Kategori Yönetimi";
+}
+
+<div class="row g-4">
+    <!-- YENİ KATEGORİ EKLEME FORMU -->
+    <div class="col-lg-4">
+        <div class="card-modern p-4">
+            <h6 class="fw-bold mb-3"><i class="bi bi-plus-circle text-success me-1"></i> Yeni Kategori Ekle</h6>
+            <form asp-action="CreateCategory" method="post">
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Kategori Adı</label>
+                    <input type="text" name="name" class="form-control" placeholder="Örn: Lüks Rezidans" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Açıklama</label>
+                    <textarea name="description" rows="3" class="form-control" placeholder="Kısa kategori açıklaması..."></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">İkon Sınıfı (Bootstrap Icons)</label>
+                    <select name="iconClass" class="form-select">
+                        <option value="bi-buildings">bi-buildings (Bina)</option>
+                        <option value="bi-house-heart">bi-house-heart (Villa)</option>
+                        <option value="bi-shop">bi-shop (Ticari / Mağaza)</option>
+                        <option value="bi-map">bi-map (Arsa / Arazi)</option>
+                        <option value="bi-sun">bi-sun (Yazlık / Turistik)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-success w-100 fw-semibold">
+                    <i class="bi bi-check2-circle me-1"></i> Kategoriyi Kaydet
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- KATEGORİ LİSTESİ -->
+    <div class="col-lg-8">
+        <div class="card-modern p-4">
+            <h6 class="fw-bold mb-3">Mevcut Emlak Kategorileri (@Model.Count)</h6>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light small text-uppercase text-muted">
+                        <tr>
+                            <th>İkon</th>
+                            <th>Kategori Adı</th>
+                            <th>Açıklama</th>
+                            <th class="text-center">İlan Sayısı</th>
+                            <th class="text-end">İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var cat in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <span class="rounded-3 bg-success bg-opacity-10 text-success p-2 fs-5">
+                                        <i class="bi @cat.IconClass"></i>
+                                    </span>
+                                </td>
+                                <td class="fw-bold">@cat.Name</td>
+                                <td class="small text-muted">@cat.Description</td>
+                                <td class="text-center">
+                                    <span class="badge bg-dark rounded-pill">@cat.PropertyCount ilan</span>
+                                </td>
+                                <td class="text-end">
+                                    <button type="button" class="btn btn-sm btn-outline-primary me-1"
+                                            onclick="openEditModal(@cat.Id, '@Html.Raw(cat.Name.Replace("'", "\\'"))', '@Html.Raw((cat.Description ?? "").Replace("'", "\\'"))', '@cat.IconClass')">
+                                        <i class="bi bi-pencil"></i> Düzenle
+                                    </button>
+                                    <form asp-action="DeleteCategory" method="post" class="d-inline" onsubmit="return confirm('Bu kategoriyi silmek istediğinize emin misiniz?');">
+                                        <input type="hidden" name="id" value="@cat.Id" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" @(cat.PropertyCount > 0 ? "disabled title='İlan bulunan kategori silinemez'" : "")>
+                                            <i class="bi bi-trash"></i> Sil
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Kategori Düzenleme Penceresi -->
+<div class="modal fade" id="editCategoryModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form asp-action="EditCategory" method="post">
+                <div class="modal-header">
+                    <h6 class="modal-title fw-bold">Kategoriyi Düzenle</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" name="id" id="editCatId" />
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Kategori Adı</label>
+                        <input type="text" name="name" id="editCatName" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Açıklama</label>
+                        <textarea name="description" id="editCatDesc" rows="3" class="form-control"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">İkon Sınıfı</label>
+                        <select name="iconClass" id="editCatIcon" class="form-select">
+                            <option value="bi-buildings">bi-buildings (Bina)</option>
+                            <option value="bi-house-heart">bi-house-heart (Villa)</option>
+                            <option value="bi-shop">bi-shop (Ticari / Mağaza)</option>
+                            <option value="bi-map">bi-map (Arsa / Arazi)</option>
+                            <option value="bi-sun">bi-sun (Yazlık / Turistik)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light border" data-bs-dismiss="modal">İptal</button>
+                    <button type="submit" class="btn btn-primary">Değişiklikleri Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function openEditModal(id, name, desc, icon) {
+            $('#editCatId').val(id);
+            $('#editCatName').val(name);
+            $('#editCatDesc').val(desc);
+            $('#editCatIcon').val(icon);
+            new bootstrap.Modal(document.getElementById('editCategoryModal')).show();
+        }
+    </script>
+}

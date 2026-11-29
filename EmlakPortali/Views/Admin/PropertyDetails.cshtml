@@ -1,0 +1,60 @@
+@model Property
+@{
+    ViewData["Title"] = "İlan Detayı: " + Model.ListingCode;
+}
+
+<div class="card-modern p-4">
+    <div class="d-flex flex-wrap align-items-center justify-content-between border-bottom pb-3 mb-4 gap-2">
+        <div>
+            <span class="badge bg-dark font-monospace me-2">@Model.ListingCode</span>
+            <span class="badge @(Model.ListingType == "Satılık" ? "bg-success" : "bg-info text-dark")">@Model.ListingType</span>
+            <h5 class="fw-bold mt-2 mb-0">@Model.Title</h5>
+        </div>
+        <div class="d-flex gap-2">
+            <a asp-action="EditProperty" asp-route-id="@Model.Id" class="btn btn-primary btn-sm">
+                <i class="bi bi-pencil-square me-1"></i> Düzenle
+            </a>
+            <a asp-action="Properties" class="btn btn-outline-secondary btn-sm">Listeye Dön</a>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <img src="@Model.ImageUrl" alt="@Model.Title" class="img-fluid rounded-3 border shadow-sm w-100" style="max-height:340px;object-fit:cover;" />
+            <div class="mt-3 p-3 bg-light rounded-3 border">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="text-muted small">İlan Fiyatı:</span>
+                    <span class="fs-4 fw-bold text-success">@Model.Price.ToString("N0") ₺</span>
+                </div>
+                <hr class="my-2" />
+                <div class="small"><strong>Danışman:</strong> @Model.AgentName (@Model.AgentPhone)</div>
+                <div class="small mt-1"><strong>Adres:</strong> @Model.Address (@Model.City?.Name / @Model.District?.Name)</div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <h6 class="fw-bold text-uppercase text-muted small">Teknik Özellikler</h6>
+            <div class="row g-2 mb-4">
+                <div class="col-6 col-md-4"><div class="p-2.5 border rounded bg-light small"><strong>Kategori:</strong> @Model.Category?.Name</div></div>
+                <div class="col-6 col-md-4"><div class="p-2.5 border rounded bg-light small"><strong>Brüt m²:</strong> @Model.SquareMeters m²</div></div>
+                <div class="col-6 col-md-4"><div class="p-2.5 border rounded bg-light small"><strong>Oda Sayısı:</strong> @Model.RoomCount</div></div>
+                <div class="col-6 col-md-4"><div class="p-2.5 border rounded bg-light small"><strong>Bina Yaşı:</strong> @Model.BuildingAge</div></div>
+                <div class="col-6 col-md-4"><div class="p-2.5 border rounded bg-light small"><strong>Kat:</strong> @Model.FloorNumber</div></div>
+                <div class="col-6 col-md-4"><div class="p-2.5 border rounded bg-light small"><strong>Isıtma:</strong> @Model.HeatingType</div></div>
+            </div>
+
+            <h6 class="fw-bold text-uppercase text-muted small">Açıklama</h6>
+            <p class="text-secondary small leading-relaxed">@Model.Description</p>
+
+            <h6 class="fw-bold text-uppercase text-muted small mt-4">Donanım Özellikleri (@Model.PropertyFeatures.Count)</h6>
+            <div class="d-flex flex-wrap gap-2">
+                @foreach (var pf in Model.PropertyFeatures)
+                {
+                    <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2">
+                        <i class="bi @(pf.Feature?.IconClass ?? "bi-check2") me-1"></i> @pf.Feature?.Name
+                    </span>
+                }
+            </div>
+        </div>
+    </div>
+</div>

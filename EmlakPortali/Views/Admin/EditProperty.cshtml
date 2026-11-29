@@ -1,0 +1,185 @@
+@model PropertyFormViewModel
+@{
+    ViewData["Title"] = "İlan Düzenle: " + Model.ListingCode;
+}
+
+<div class="card-modern p-4">
+    <div class="d-flex align-items-center justify-content-between border-bottom pb-3 mb-4">
+        <div>
+            <h5 class="fw-bold mb-1">Emlak İlanını Güncelle (@Model.ListingCode)</h5>
+            <small class="text-muted">Değişiklikler Repository katmanı üzerinden SQL Server veritabanına kaydedilir.</small>
+        </div>
+        <a asp-action="Properties" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left me-1"></i> İlan Listesine Dön
+        </a>
+    </div>
+
+    <form asp-action="EditProperty" method="post" enctype="multipart/form-data">
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="ListingCode" />
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+        <div class="row g-3">
+            <div class="col-md-3">
+                <label class="form-label fw-semibold small">İlan Kodu</label>
+                <input value="@Model.ListingCode" class="form-control font-monospace bg-light" disabled />
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="Title" class="form-label fw-semibold small"></label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger small"></span>
+            </div>
+
+            <div class="col-md-3">
+                <label asp-for="ListingType" class="form-label fw-semibold small"></label>
+                <select asp-for="ListingType" class="form-select">
+                    <option value="Satılık">Satılık</option>
+                    <option value="Kiralık">Kiralık</option>
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <label asp-for="CategoryId" class="form-label fw-semibold small"></label>
+                <select asp-for="CategoryId" class="form-select">
+                    @foreach (var cat in Model.Categories)
+                    {
+                        <option value="@cat.Id">@cat.Name</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <label asp-for="CityId" class="form-label fw-semibold small">İl (AJAX Tetikleyici)</label>
+                <select asp-for="CityId" id="citySelect" class="form-select">
+                    @foreach (var city in Model.Cities)
+                    {
+                        <option value="@city.Id">@city.Name</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <label asp-for="DistrictId" class="form-label fw-semibold small">İlçe (AJAX)</label>
+                <select asp-for="DistrictId" id="districtSelect" class="form-select">
+                    @foreach (var dist in Model.Districts)
+                    {
+                        <option value="@dist.Id">@dist.Name</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <label asp-for="Price" class="form-label fw-semibold small"></label>
+                <input asp-for="Price" type="number" step="1000" class="form-control" />
+            </div>
+
+            <div class="col-md-2">
+                <label asp-for="SquareMeters" class="form-label fw-semibold small"></label>
+                <input asp-for="SquareMeters" type="number" class="form-control" />
+            </div>
+
+            <div class="col-md-2">
+                <label asp-for="RoomCount" class="form-label fw-semibold small"></label>
+                <input asp-for="RoomCount" class="form-control" />
+            </div>
+
+            <div class="col-md-2">
+                <label asp-for="BuildingAge" class="form-label fw-semibold small"></label>
+                <input asp-for="BuildingAge" type="number" class="form-control" />
+            </div>
+
+            <div class="col-md-3">
+                <label asp-for="HeatingType" class="form-label fw-semibold small"></label>
+                <input asp-for="HeatingType" class="form-control" />
+            </div>
+
+            <div class="col-md-3">
+                <label asp-for="FloorNumber" class="form-label fw-semibold small"></label>
+                <input asp-for="FloorNumber" class="form-control" />
+            </div>
+
+            <div class="col-md-9">
+                <label asp-for="Address" class="form-label fw-semibold small"></label>
+                <input asp-for="Address" class="form-control" />
+            </div>
+
+            <div class="col-md-12">
+                <label asp-for="Description" class="form-label fw-semibold small"></label>
+                <textarea asp-for="Description" rows="4" class="form-control"></textarea>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="ImageFile" class="form-label fw-semibold small">Yeni Fotoğraf Yükle (İsteğe Bağlı)</label>
+                <input asp-for="ImageFile" type="file" accept="image/*" class="form-control" />
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="ImageUrl" class="form-label fw-semibold small"></label>
+                <input asp-for="ImageUrl" class="form-control" />
+            </div>
+
+            <div class="col-md-4">
+                <label asp-for="AgentName" class="form-label fw-semibold small"></label>
+                <input asp-for="AgentName" class="form-control" />
+            </div>
+
+            <div class="col-md-4">
+                <label asp-for="AgentPhone" class="form-label fw-semibold small"></label>
+                <input asp-for="AgentPhone" class="form-control" />
+            </div>
+
+            <div class="col-md-4 d-flex align-items-end gap-4 pb-2">
+                <div class="form-check form-switch">
+                    <input asp-for="IsActive" class="form-check-input" />
+                    <label asp-for="IsActive" class="form-check-label fw-semibold small"></label>
+                </div>
+                <div class="form-check form-switch">
+                    <input asp-for="IsFeatured" class="form-check-input" />
+                    <label asp-for="IsFeatured" class="form-check-label fw-semibold small"></label>
+                </div>
+            </div>
+
+            <div class="col-12 mt-3">
+                <label class="form-label fw-bold small text-uppercase text-muted">Seçili İlan Özellikleri</label>
+                <div class="row g-2 bg-light p-3 rounded-3 border">
+                    @foreach (var feat in Model.AvailableFeatures)
+                    {
+                        var isChecked = Model.SelectedFeatureIds.Contains(feat.Id);
+                        <div class="col-sm-6 col-md-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="SelectedFeatureIds" value="@feat.Id" id="feat_@feat.Id" @(isChecked ? "checked" : "") />
+                                <label class="form-check-label small" for="feat_@feat.Id">
+                                    <i class="bi @feat.IconClass text-success me-1"></i> @feat.Name
+                                </label>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-top d-flex justify-content-end gap-2">
+            <a asp-action="Properties" class="btn btn-light border px-4">Vazgeç</a>
+            <button type="submit" class="btn btn-primary fw-semibold px-5">
+                <i class="bi bi-save me-1"></i> Değişiklikleri Kaydet
+            </button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        $('#citySelect').on('change', function () {
+            const cityId = $(this).val();
+            const $dist = $('#districtSelect');
+            $.get('@Url.Action("GetDistrictsByCityAjax", "Admin")', { cityId: cityId }, function (list) {
+                $dist.empty();
+                $.each(list, function (i, item) {
+                    $dist.append($('<option>', { value: item.id, text: item.name }));
+                });
+                showAjaxToast('İlçeler AJAX ile güncellendi.', true);
+            });
+        });
+    </script>
+}

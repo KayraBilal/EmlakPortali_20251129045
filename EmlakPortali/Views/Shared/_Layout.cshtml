@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Emlak Portalı (20251129045)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .hero-banner {
+            background: linear-gradient(135deg, #0f172a 0%, #065f46 100%);
+            color: white;
+            padding: 3.5rem 0;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2" asp-controller="Home" asp-action="Index">
+                <i class="bi bi-buildings-fill text-success fs-4"></i>
+                <span>EMLAK PORTALI <small class="badge bg-success ms-1">20251129045</small></span>
+            </a>
+            <div class="d-flex align-items-center gap-2">
+                @if (User.Identity != null && User.Identity.IsAuthenticated)
+                {
+                    <a asp-controller="Admin" asp-action="Index" class="btn btn-success btn-sm fw-semibold">
+                        <i class="bi bi-speedometer2 me-1"></i> Yönetici Paneline Dön
+                    </a>
+                    <a asp-controller="Account" asp-action="Logout" class="btn btn-outline-light btn-sm">
+                        Çıkış Yap
+                    </a>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login" class="btn btn-success btn-sm fw-semibold">
+                        <i class="bi bi-person-lock me-1"></i> Yönetici Girişi (Cookie Auth)
+                    </a>
+                }
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container text-center small text-secondary">
+            Emlak Portalı Projesi • Öğrenci No: <strong>20251129045</strong> • .NET Core MVC &amp; SQL Server Code-First
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

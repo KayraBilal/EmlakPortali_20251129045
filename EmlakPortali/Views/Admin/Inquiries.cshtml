@@ -1,0 +1,67 @@
+@model List<Inquiry>
+@{
+    ViewData["Title"] = "Müşteri Talepleri ve Randevu Mesajları";
+}
+
+<div class="card-modern p-4">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <div>
+            <h6 class="fw-bold mb-0">Gelen Müşteri Bilgi &amp; Randevu Talepleri (@Model.Count)</h6>
+            <small class="text-muted">Okundu durumu <strong>AJAX</strong> ile sayfa yenilenmeden değiştirilebilir.</small>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light small text-uppercase text-muted">
+                <tr>
+                    <th>Müşteri Bilgisi</th>
+                    <th>İlgili İlan</th>
+                    <th>Mesaj / Talep</th>
+                    <th>Tarih</th>
+                    <th class="text-center">Okundu Durumu (AJAX)</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var inq in Model)
+                {
+                    <tr>
+                        <td>
+                            <div class="fw-bold">@inq.FullName</div>
+                            <div class="small text-muted"><i class="bi bi-telephone me-1"></i>@inq.Phone</div>
+                            <div class="small text-muted"><i class="bi bi-envelope me-1"></i>@inq.Email</div>
+                        </td>
+                        <td>
+                            @if (inq.Property != null)
+                            {
+                                <a asp-action="PropertyDetails" asp-route-id="@inq.PropertyId" class="fw-semibold text-decoration-none">
+                                    @inq.Property.ListingCode
+                                </a>
+                                <div class="small text-muted text-truncate" style="max-width:200px;">@inq.Property.Title</div>
+                            }
+                        </td>
+                        <td class="small" style="max-width:340px;">@inq.Message</td>
+                        <td class="small text-muted">@inq.CreatedAt.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td class="text-center">
+                            <div class="form-check form-switch d-inline-block">
+                                <input class="form-check-input ajax-read-toggle" type="checkbox"
+                                       data-id="@inq.Id" @(inq.IsRead ? "checked" : "") style="cursor:pointer;transform:scale(1.2);" />
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).on('change', '.ajax-read-toggle', function () {
+            const id = $(this).data('id');
+            $.post('@Url.Action("ToggleInquiryReadAjax", "Admin")', { id: id }, function (res) {
+                showAjaxToast(res.message, res.success);
+            });
+        });
+    </script>
+}
