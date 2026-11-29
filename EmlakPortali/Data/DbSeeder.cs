@@ -1,10 +1,14 @@
 /*
-  BU DOSYA NE İŞE YARAR? (Data/DbSeeder.cs — OTOMATİK ÖRNEK VERİ YÜKLEYİCİ)
-  ------------------------------------------------------------------------
-  Proje ilk kez çalıştırıldığında Program.cs tarafından çağrılır.
-  1) Veritabanı henüz yoksa Migration dosyalarını çalıştırıp SQL Server tablolarını otomatik kurar.
-  2) Tablolar boşsa site boş görünmesin diye hazır admin/editor hesaplarını (123456),
-     5 kategoriyi, 4 il / 13 ilçeyi, 9 ilan özelliğini, 6 örnek emlak ilanını ve 3 mesajı ekler.
+  BU DOSYA NE İŞE YARAR? (Data/DbSeeder.cs — BOŞ VERİTABANINA İLK VERİLERİ EKEN DOSYA)
+  ------------------------------------------------------------------------------------
+  Proje başka bir bilgisayarda (örneğin okul laboratuvarında) ilk kez açıldığında veritabanı
+  bomboş oluşur; içinde ne bir ilan vardır ne de admin / 123456 hesabı. Bu dosya olmasaydı
+  giriş ekranında "Böyle bir kullanıcı yok" hatası alır, içeri bile giremezdik.
+  - DbSeeder.cs proje açılırken otomatik çalışır:
+    1) Tablolar henüz yoksa Migration'ları çalıştırıp SQL Server tablolarını kurar.
+    2) Tablolar boşsa içine hazır admin/editor hesaplarını (123456), 5 kategoriyi,
+       4 il / 13 ilçeyi, 9 özelliği, 6 örnek emlak ilanını ve 3 müşteri mesajını doldurur.
+    3) Zaten doluysa hiçbir şeye dokunmaz, geçer. (Seed = tohum ekmek demektir.)
 */
 using EmlakPortali.Models;
 using Microsoft.EntityFrameworkCore;

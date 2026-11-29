@@ -1,11 +1,14 @@
 /*
-  BU DOSYA NE İŞE YARAR? (Data/AppDbContext.cs — C# İLE SQL SERVER ARASINDAKİ KÖPRÜ)
-  ----------------------------------------------------------------------------------
-  Entity Framework Core (Code-First) veritabanı köprüsüdür.
-  - Yukarıdaki DbSet<...> satırları, Models klasöründeki hangi sınıfların SQL Server'da
-    gerçek birer tablo olacağını belirler (toplam 8 tablo).
-  - Alttaki OnModelCreating kısmı ise tabloların birbirine nasıl bağlanacağını (Foreign Key)
-    ve fiyatların kuruş hassasiyetini (decimal 18,2) tanımlar.
+  BU DOSYA NE İŞE YARAR? (Data/AppDbContext.cs — C# İLE SQL SERVER ARASINDAKİ TERCÜMAN)
+  -------------------------------------------------------------------------------------
+  - SQL Server, bilgisayarımızda çalışan ayrı bir veritabanı programıdır ve sadece SQL dili anlar.
+  - Bizim sitemiz ise C# dili konuşan ayrı bir programdır. İkisi farklı diller konuştuğu için
+    C# kodumuz tek başına gidip SQL Server'ın içinden veri alamaz.
+  - İşte AppDbContext.cs bu ikisi arasındaki TERCÜMAN / TELEFON HATTIDIR:
+    C# tarafı "Bana ilanları getir" dediğinde bunu SQL diline çevirip SQL Server'a sorar,
+    gelen cevabı tekrar C#'a çevirip bize verir.
+  - Aşağıdaki DbSet<...> satırları da tercümana "Veritabanındaki 8 tablomuz bunlardır" diye tanıtır.
+  - En alttaki OnModelCreating kısmı ise tabloların birbirine nasıl bağlandığını (Foreign Key) belirler.
 */
 using EmlakPortali.Models;
 using Microsoft.EntityFrameworkCore;
