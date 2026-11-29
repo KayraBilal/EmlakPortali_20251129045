@@ -1,3 +1,11 @@
+/*
+  BU DOSYA NE İŞE YARAR? (Repositories/PropertyRepository.cs — İLANLARA ÖZEL ARŞİV GÖREVLİSİ)
+  -------------------------------------------------------------------------------------------
+  GenericRepository'nin bütün yeteneklerini miras alır; üstüne ilanlara özel işler ekler:
+  - İlanları çekerken yanında Kategori, İl, İlçe ve Donanım Özelliklerini de (Include ile) getirir.
+  - Arama kutusuna yazılan kelimeye, kategoriye veya Satılık/Kiralık seçimine göre filtreleme yapar.
+  - Bir ilanın seçili özelliklerini (otopark, asansör vb.) günceller.
+*/
 using EmlakPortali.Data;
 using EmlakPortali.Models;
 using Microsoft.EntityFrameworkCore;

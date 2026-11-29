@@ -1,3 +1,9 @@
+/*
+  BU DOSYA NE İŞE YARAR? (Models/City.cs — İL VE İLÇE VERİTABANI TABLOLARI)
+  -------------------------------------------------------------------------
+  SQL Server'daki "Cities" (İller) ve "Districts" (İlçeler) tablolarının kalıbıdır.
+  Her ilçe CityId üzerinden bir ile bağlıdır (AJAX ile İl seçince İlçeleri getirmek için kullanılır).
+*/
 using System.ComponentModel.DataAnnotations;
 
 namespace EmlakPortali.Models

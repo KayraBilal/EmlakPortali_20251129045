@@ -1,3 +1,10 @@
+/*
+  BU DOSYA NE İŞE YARAR? (Models/AppUser.cs — YÖNETİCİLER / KULLANICILAR TABLOSU)
+  -------------------------------------------------------------------------------
+  SQL Server'daki "AppUsers" tablosunun kalıbıdır.
+  Yönetim paneline Cookie ile giriş yapan admin ve editor kullanıcılarının Ad Soyad,
+  Kullanıcı Adı, E-posta, Şifre ve Rol (Admin / Editor) bilgileri bu tabloda tutulur.
+*/
 using System.ComponentModel.DataAnnotations;
 
 namespace EmlakPortali.Models

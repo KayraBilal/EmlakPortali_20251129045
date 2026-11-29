@@ -1,3 +1,12 @@
+/*
+  BU DOSYA NE İŞE YARAR? (Data/AppDbContext.cs — C# İLE SQL SERVER ARASINDAKİ KÖPRÜ)
+  ----------------------------------------------------------------------------------
+  Entity Framework Core (Code-First) veritabanı köprüsüdür.
+  - Yukarıdaki DbSet<...> satırları, Models klasöründeki hangi sınıfların SQL Server'da
+    gerçek birer tablo olacağını belirler (toplam 8 tablo).
+  - Alttaki OnModelCreating kısmı ise tabloların birbirine nasıl bağlanacağını (Foreign Key)
+    ve fiyatların kuruş hassasiyetini (decimal 18,2) tanımlar.
+*/
 using EmlakPortali.Models;
 using Microsoft.EntityFrameworkCore;
 

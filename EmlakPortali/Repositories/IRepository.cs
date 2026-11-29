@@ -1,3 +1,10 @@
+/*
+  BU DOSYA NE İŞE YARAR? (Repositories/IRepository.cs — ARŞİV GÖREVLİSİNİN İŞ LİSTESİ)
+  ------------------------------------------------------------------------------------
+  Repository deseninin sözleşmesidir (Interface). Her tablo için hangi temel işlemlerin
+  (Hepsini Getir, ID ile Bul, Ekle, Güncelle, Sil, Say) zorunlu olarak bulunacağını listeler.
+  Asıl kodları GenericRepository.cs dosyasının içindedir.
+*/
 using System.Linq.Expressions;
 
 namespace EmlakPortali.Repositories

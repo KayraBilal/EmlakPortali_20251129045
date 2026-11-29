@@ -1,3 +1,10 @@
+/*
+  BU DOSYA NE İŞE YARAR? (ViewModels/PropertyFormViewModel.cs — İLAN FORMU PAKETİ)
+  --------------------------------------------------------------------------------
+  Veritabanı tablosu DEĞİLDİR. İlan Ekle (CreateProperty) ve İlan Düzenle (EditProperty)
+  sayfalarında kullanılır. Models/Property'den farkı: içinde bilgisayardan fotoğraf yüklemek
+  için ImageFile (IFormFile) ve formdaki açılır kutular için Kategori/İl/İlçe listeleri de vardır.
+*/
 using System.ComponentModel.DataAnnotations;
 using EmlakPortali.Models;
 using Microsoft.AspNetCore.Http;

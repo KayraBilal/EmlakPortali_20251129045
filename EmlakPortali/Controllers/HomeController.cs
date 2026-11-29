@@ -1,3 +1,12 @@
+/*
+  BU DOSYA NE İŞE YARAR? (Controllers/HomeController.cs — ARKA PLAN / BACKEND)
+  ---------------------------------------------------------------------------
+  Kısaca: DÜKKANIN VİTRİNİNİ YÖNETEN ARKA PLAN KODUDUR.
+  - Başında [Authorize] yoktur, yani şifre istemez; dışarıdan gelen her müşteri vitrini görebilir.
+  - Index(): Veritabanından sadece "Yayında" olan ilanları çeker ve Views/Home/Index.cshtml ekranına yollar.
+  - Details(): Müşteri bir ilana tıklayınca o ilanın detay bilgilerini getirir.
+  - SendInquiry(): Müşteri "Talep Gönder" butonuna basınca mesajını veritabanına (Inquiries) kaydeder.
+*/
 using EmlakPortali.Models;
 using EmlakPortali.Repositories;
 using Microsoft.AspNetCore.Mvc;

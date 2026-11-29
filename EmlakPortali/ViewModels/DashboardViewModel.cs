@@ -1,3 +1,10 @@
+/*
+  BU DOSYA NE İŞE YARAR? (ViewModels/DashboardViewModel.cs — DASHBOARD ÖZET PAKETİ)
+  ---------------------------------------------------------------------------------
+  Veritabanı tablosu DEĞİLDİR. Yönetim panelinin ilk ekranında (Views/Admin/Index.cshtml)
+  gösterilen 4 renkli istatistik kartının sayılarını (Toplam İlan, Satılık/Kiralık,
+  Portföy Değeri, Müşteri Talepleri) ve son ilan/mesaj listelerini tek pakette taşır.
+*/
 using EmlakPortali.Models;
 
 namespace EmlakPortali.ViewModels

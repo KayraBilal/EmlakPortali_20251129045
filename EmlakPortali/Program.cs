@@ -1,3 +1,12 @@
+/*
+  BU DOSYA NE İŞE YARAR? (Program.cs — ANA ŞALTER / BAŞLANGIÇ DOSYASI)
+  --------------------------------------------------------------------
+  Projeyi çalıştırdığında ilk çalışan ana dosyadır. Bütün sistem parçaları burada açılır:
+  1) SQL Server veritabanı bağlantısı (appsettings.json içindeki DefaultConnection).
+  2) Repository sınıflarının sisteme tanıtılması (AddScoped).
+  3) Cookie (çerez) tabanlı giriş ve yetki ayarları (LoginPath, LogoutPath, AccessDeniedPath).
+  4) İlk açılışta veritabanı boşsa örnek ilanları ve admin hesabını yükleyen DbSeeder.
+*/
 using EmlakPortali.Data;
 using EmlakPortali.Repositories;
 using Microsoft.AspNetCore.Authentication.Cookies;

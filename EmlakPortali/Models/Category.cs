@@ -1,3 +1,9 @@
+/*
+  BU DOSYA NE İŞE YARAR? (Models/Category.cs — KATEGORİLER VERİTABANI TABLOSU)
+  ----------------------------------------------------------------------------
+  SQL Server'daki "Categories" tablosunun kalıbıdır (Konut, Villa, İş Yeri, Arsa, Yazlık).
+  En alttaki Properties listesi sayesinde bir kategorinin içinde hangi ilanlar var bağlanır.
+*/
 using System.ComponentModel.DataAnnotations;
 
 namespace EmlakPortali.Models

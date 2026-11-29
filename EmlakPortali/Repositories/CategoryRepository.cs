@@ -1,3 +1,9 @@
+/*
+  BU DOSYA NE İŞE YARAR? (Repositories/CategoryRepository.cs — KATEGORİLERE ÖZEL ARŞİV GÖREVLİSİ)
+  -----------------------------------------------------------------------------------------------
+  GenericRepository'ye ek olarak her kategorinin (Konut, Villa, Arsa vb.) içinde kaç tane
+  ilan olduğunu sayıp Dashboard ve Kategori Yönetimi sayfalarına hazır olarak verir.
+*/
 using EmlakPortali.Data;
 using EmlakPortali.Models;
 using EmlakPortali.ViewModels;

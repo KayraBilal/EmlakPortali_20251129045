@@ -1,3 +1,10 @@
+/*
+  BU DOSYA NE İŞE YARAR? (Models/Inquiry.cs — MÜŞTERİ TALEPLERİ TABLOSU)
+  ----------------------------------------------------------------------
+  SQL Server'daki "Inquiries" tablosunun kalıbıdır.
+  Vitrin sayfasından müşterilerin gönderdiği Ad Soyad, Telefon, Mesaj ve hangi ilana (PropertyId)
+  yazdıkları bilgileri burada saklanır.
+*/
 using System.ComponentModel.DataAnnotations;
 
 namespace EmlakPortali.Models

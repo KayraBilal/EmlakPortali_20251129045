@@ -1,3 +1,9 @@
+/*
+  BU DOSYA NE İŞE YARAR? (Models/Feature.cs — İLAN ÖZELLİKLERİ TABLOLARI)
+  -----------------------------------------------------------------------
+  SQL Server'daki "Features" (Asansör, Otopark, Havuz vb.) ve hangi ilanda hangi özelliklerin
+  olduğunu eşleştiren "PropertyFeatures" ara tablosunun kalıbıdır.
+*/
 using System.ComponentModel.DataAnnotations;
 
 namespace EmlakPortali.Models

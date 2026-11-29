@@ -1,3 +1,12 @@
+/*
+  BU DOSYA NE İŞE YARAR? (Controllers/AccountController.cs — ARKA PLAN / BACKEND)
+  ------------------------------------------------------------------------------
+  Kısaca: KAPIDAKİ GÜVENLİK GÖREVLİSİDİR.
+  - Views/Account/Login.cshtml ekranında gördüğün "Giriş Yap" butonuna basınca kod buraya gelir.
+  - Yazılan kullanıcı adı ve şifre veritabanında (AppUsers) doğru mu diye kontrol eder.
+  - Doğruysa tarayıcıya Cookie (giriş bileti) verir ve seni yönetim paneline (Admin/Index) yollar.
+  - "Çıkış Yap"a basınca (Logout) o giriş biletini iptal eder.
+*/
 using System.Security.Claims;
 using EmlakPortali.Models;
 using EmlakPortali.Repositories;

@@ -1,3 +1,9 @@
+/*
+  BU DOSYA NE İŞE YARAR? (ViewModels/UserFormViewModel.cs — YENİ YÖNETİCİ FORM PAKETİ)
+  ------------------------------------------------------------------------------------
+  Veritabanı tablosu DEĞİLDİR. Views/Admin/Users.cshtml sayfasındaki "Yeni Yönetici Ekle"
+  formunun alanlarını (Ad Soyad, Kullanıcı Adı, E-posta, Şifre, Rol) doğrulamak için kullanılır.
+*/
 using System.ComponentModel.DataAnnotations;
 
 namespace EmlakPortali.ViewModels

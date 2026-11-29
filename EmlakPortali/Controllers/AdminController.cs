@@ -1,3 +1,14 @@
+/*
+  BU DOSYA NE İŞE YARAR? (Controllers/AdminController.cs — ARKA PLAN / BACKEND)
+  ----------------------------------------------------------------------------
+  Kısaca: YÖNETİM PANELİNİN BEYNİDİR (PATRONUN ODASI).
+  - Views/Admin/ içindeki ekranlar sadece görüntüdür (Frontend); o ekranlardaki butonlara
+    (İlan Ekle, Düzenle, Sil, Kategori Ekle, Yayında Aç/Kapa) basınca asıl işi yapan kod buradadır.
+  - En üstteki [Authorize(Roles = "Admin,Editor")] satırı kilit görevi görür: giriş bileti (Cookie)
+    olmayan hiç kimseyi bu sayfalara sokmaz, direkt Login ekranına atar.
+  - En altta sayfa yenilenmeden (F5 olmadan) çalışan 5 tane AJAX metodu vardır:
+    Yayında değiştir, Vitrin değiştir, İl seçilince İlçeleri getir, İlanı Sil ve Mesajı Okundu yap.
+*/
 using EmlakPortali.Models;
 using EmlakPortali.Repositories;
 using EmlakPortali.ViewModels;

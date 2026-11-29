@@ -1,3 +1,11 @@
+/*
+  BU DOSYA NE İŞE YARAR? (Repositories/GenericRepository.cs — ORTAK VERİTABANI İŞÇİSİ)
+  ------------------------------------------------------------------------------------
+  Kısaca: ARŞİV GÖREVLİSİDİR. Controller doğrudan SQL Server ile uğraşmasın ve her tablo
+  (İlan, Kategori, Kullanıcı, Şehir) için aynı Ekle/Sil/Güncelle/Listele kodlarını tekrar
+  tekrar yazmayalım diye yazılmış ortak sınıftır. Buradaki <T> yerine hangi tablo gelirse
+  onun veritabanı işlemlerini otomatik yapar.
+*/
 using System.Linq.Expressions;
 using EmlakPortali.Data;
 using Microsoft.EntityFrameworkCore;

@@ -1,3 +1,10 @@
+/*
+  BU DOSYA NE İŞE YARAR? (ViewModels/LoginViewModel.cs — GİRİŞ EKRANI FORM PAKETİ)
+  --------------------------------------------------------------------------------
+  Veritabanı tablosu DEĞİLDİR. Sadece giriş ekranındaki (Views/Account/Login.cshtml)
+  3 kutucuğu (Kullanıcı Adı/E-posta, Şifre, Beni Hatırla) taşımak ve boş bırakıldığında
+  Türkçe hata mesajı göstermek için kullanılır.
+*/
 using System.ComponentModel.DataAnnotations;
 
 namespace EmlakPortali.ViewModels

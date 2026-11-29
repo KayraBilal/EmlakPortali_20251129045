@@ -1,3 +1,10 @@
+/*
+  BU DOSYA NE İŞE YARAR? (Models/Property.cs — İLANLAR VERİTABANI TABLOSU)
+  ------------------------------------------------------------------------
+  SQL Server'daki "Properties" (Emlak İlanları) tablosunun kalıbıdır.
+  Bir ilanın sahip olduğu bütün sütunlar (Başlık, Fiyat, m², Oda Sayısı, Satılık/Kiralık,
+  Fotoğraf, Yayında mı?, Vitrin mi?) ve bağlı olduğu Kategori, İl, İlçe kimlikleri buradadır.
+*/
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 

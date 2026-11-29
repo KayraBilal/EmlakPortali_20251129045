@@ -1,3 +1,11 @@
+/*
+  BU DOSYA NE İŞE YARAR? (Data/DbSeeder.cs — OTOMATİK ÖRNEK VERİ YÜKLEYİCİ)
+  ------------------------------------------------------------------------
+  Proje ilk kez çalıştırıldığında Program.cs tarafından çağrılır.
+  1) Veritabanı henüz yoksa Migration dosyalarını çalıştırıp SQL Server tablolarını otomatik kurar.
+  2) Tablolar boşsa site boş görünmesin diye hazır admin/editor hesaplarını (123456),
+     5 kategoriyi, 4 il / 13 ilçeyi, 9 ilan özelliğini, 6 örnek emlak ilanını ve 3 mesajı ekler.
+*/
 using EmlakPortali.Models;
 using Microsoft.EntityFrameworkCore;
 
