@@ -152,15 +152,18 @@
 
 @section Scripts {
     <script>
-        // AJAX 1: Yayında / Pasif Değiştirme
+        // jQuery AJAX KODLARI: Sayfa yenilenmeden (F5 olmadan) arka planda AdminController ile konuşur!
+
+        // 1) "Yayında" aç/kapa anahtarı değiştiğinde (.ajax-status-toggle) çalışır:
         $(document).on('change', '.ajax-status-toggle', function () {
-            const id = $(this).data('id');
+            const id = $(this).data('id'); // Tıklanan anahtarın üzerindeki data-id (İlan ID'si) bilgisini okur
+            // AdminController -> TogglePropertyStatusAjax adresine arka planda POST isteği atar
             $.post('@Url.Action("TogglePropertyStatusAjax", "Admin")', { id: id }, function (res) {
-                showAjaxToast(res.message, res.success);
+                showAjaxToast(res.message, res.success); // Sağ altta yeşil bildirim kutusu gösterir
             });
         });
 
-        // AJAX 2: Vitrin Durumu Değiştirme
+        // 2) "Vitrin" aç/kapa anahtarı değiştiğinde (.ajax-featured-toggle) çalışır:
         $(document).on('change', '.ajax-featured-toggle', function () {
             const id = $(this).data('id');
             $.post('@Url.Action("TogglePropertyFeaturedAjax", "Admin")', { id: id }, function (res) {
@@ -168,18 +171,21 @@
             });
         });
 
-        // AJAX 3: Sayfa Yenilenmeden İlan Silme
+        // 3) Kırmızı "Sil" butonuna tıklandığında (.ajax-delete-btn) çalışır:
         $(document).on('click', '.ajax-delete-btn', function () {
             const id = $(this).data('id');
             const title = $(this).data('title');
+            // Kullanıcıdan emin misin diye onay al, Hayır derse iptal et
             if (!confirm(`"${title}" başlıklı ilanı AJAX ile silmek istediğinize emin misiniz?`)) return;
 
+            // Arka planda $.ajax ile AdminController -> DeletePropertyAjax metodunu çağır
             $.ajax({
                 url: '@Url.Action("DeletePropertyAjax", "Admin")',
                 type: 'POST',
                 data: { id: id },
                 success: function (res) {
                     if (res.success) {
+                        // Başarılıysa o ilanın tablodaki satırını (#row_5 gibi) animasyonla sil ve kaldır
                         $('#row_' + id).fadeOut(350, function () { $(this).remove(); });
                         showAjaxToast(res.message, true);
                     } else {

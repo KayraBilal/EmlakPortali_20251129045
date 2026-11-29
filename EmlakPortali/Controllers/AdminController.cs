@@ -435,17 +435,19 @@ namespace EmlakPortali.Controllers
             return RedirectToAction(nameof(Users));
         }
 
-        // İlan durumunu sayfa yenilenmeden değiştiren AJAX metodu
+        // İlan durumunu (Yayında / Pasif) sayfa yenilenmeden değiştiren AJAX metodu
+        // [HttpPost] = Sadece POST isteğiyle çağrılır; return Json(...) = HTML sayfası değil, küçük veri cevabı döner
         [HttpPost]
         public async Task<IActionResult> TogglePropertyStatusAjax(int id)
         {
-            var prop = await _propertyRepo.GetByIdAsync(id);
+            var prop = await _propertyRepo.GetByIdAsync(id); // Tıklanan ilanı ID ile bul
             if (prop == null)
                 return Json(new { success = false, message = "İlan bulunamadı." });
 
-            prop.IsActive = !prop.IsActive;
-            await _propertyRepo.UpdateAsync(prop);
+            prop.IsActive = !prop.IsActive;          // true ise false, false ise true yap (tersine çevir)
+            await _propertyRepo.UpdateAsync(prop);   // Yeni durumu SQL Server'a kaydet
 
+            // Tarayıcıdaki JavaScript'e (AJAX) JSON formatında başarı mesajı gönder
             return Json(new
             {
                 success = true,
@@ -456,7 +458,7 @@ namespace EmlakPortali.Controllers
             });
         }
 
-        // AJAX 2: İlan Vitrin (Öne Çıkan) Durumunu Sayfa Yenilenmeden Değiştir
+        // İlanın Vitrin (Öne Çıkan) durumunu sayfa yenilenmeden değiştiren AJAX metodu
         [HttpPost]
         public async Task<IActionResult> TogglePropertyFeaturedAjax(int id)
         {
@@ -464,8 +466,8 @@ namespace EmlakPortali.Controllers
             if (prop == null)
                 return Json(new { success = false, message = "İlan bulunamadı." });
 
-            prop.IsFeatured = !prop.IsFeatured;
-            await _propertyRepo.UpdateAsync(prop);
+            prop.IsFeatured = !prop.IsFeatured;      // Vitrin değerini tersine çevir
+            await _propertyRepo.UpdateAsync(prop);   // Veritabanına kaydet
 
             return Json(new
             {
@@ -477,11 +479,13 @@ namespace EmlakPortali.Controllers
             });
         }
 
-        // AJAX 3: Seçilen İle Göre İlçeleri Dinamik Getir (Cascading Dropdown)
+        // Seçilen İle (cityId) göre o ilin ilçelerini sayfa yenilenmeden JSON olarak dönen AJAX metodu
         [HttpGet]
         public async Task<IActionResult> GetDistrictsByCityAjax(int cityId)
         {
+            // Districts tablosundan sadece CityId'si eşleşen ilçeleri getir
             var districts = await _districtRepo.FindAsync(d => d.CityId == cityId);
+            // İsme göre sırala ve sadece { id, name } şeklinde hafif JSON listesi oluştur
             var result = districts
                 .OrderBy(d => d.Name)
                 .Select(d => new { id = d.Id, name = d.Name })
@@ -490,7 +494,7 @@ namespace EmlakPortali.Controllers
             return Json(result);
         }
 
-        // AJAX 4: İlanı Sayfa Yenilenmeden Sil
+        // İlanı sayfa yenilenmeden veritabanından silen AJAX metodu
         [HttpPost]
         public async Task<IActionResult> DeletePropertyAjax(int id)
         {
@@ -499,7 +503,7 @@ namespace EmlakPortali.Controllers
                 return Json(new { success = false, message = "İlan bulunamadı." });
 
             var code = prop.ListingCode;
-            await _propertyRepo.DeleteAsync(prop);
+            await _propertyRepo.DeleteAsync(prop); // SQL Server'dan sil
 
             return Json(new
             {
@@ -508,7 +512,7 @@ namespace EmlakPortali.Controllers
             });
         }
 
-        // AJAX 5: Müşteri Talebini Okundu İşaretle
+        // Müşteri talebini sayfa yenilenmeden Okundu/Okunmadı yapan AJAX metodu
         [HttpPost]
         public async Task<IActionResult> ToggleInquiryReadAjax(int id)
         {

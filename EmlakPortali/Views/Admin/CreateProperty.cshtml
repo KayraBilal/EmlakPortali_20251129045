@@ -203,18 +203,21 @@
 
 @section Scripts {
     <script>
-        // AJAX ile İl Seçildiğinde İlçeleri Dinamik Getir
+        // İL - İLÇE AJAX KODU:
+        // Kullanıcı "İl" kutusunu (#citySelect) değiştirdiği anda bu fonksiyon çalışır:
         $('#citySelect').on('change', function () {
-            const cityId = $(this).val();
-            const $dist = $('#districtSelect');
+            const cityId = $(this).val();        // Seçilen ilin ID numarasını al (örn. Ankara = 2)
+            const $dist = $('#districtSelect');  // "İlçe" açılır kutusunu yakala
             $dist.html('<option value="">Yükleniyor...</option>');
 
+            // AdminController -> GetDistrictsByCityAjax adresine arka planda GET isteği at
             $.ajax({
                 url: '@Url.Action("GetDistrictsByCityAjax", "Admin")',
                 type: 'GET',
                 data: { cityId: cityId },
                 success: function (list) {
-                    $dist.empty();
+                    $dist.empty(); // Eski ilçeleri temizle
+                    // Gelen JSON listesindeki her ilçeyi <option> olarak kutuya ekle
                     $.each(list, function (i, item) {
                         $dist.append($('<option>', { value: item.id, text: item.name }));
                     });

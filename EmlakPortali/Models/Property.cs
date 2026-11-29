@@ -1,9 +1,8 @@
 /*
   BU DOSYA NE İŞE YARAR? (Models/Property.cs — İLANLAR VERİTABANI TABLOSU)
   ------------------------------------------------------------------------
-  SQL Server'daki "Properties" (Emlak İlanları) tablosunun kalıbıdır.
-  Bir ilanın sahip olduğu bütün sütunlar (Başlık, Fiyat, m², Oda Sayısı, Satılık/Kiralık,
-  Fotoğraf, Yayında mı?, Vitrin mi?) ve bağlı olduğu Kategori, İl, İlçe kimlikleri buradadır.
+  SQL Server'daki "Properties" (Emlak İlanları) tablosunun BOŞ KALIBIDIR.
+  İçinde gerçek veri yoktur; sadece hangi sütunların ve kuralların olacağını tarif eder.
 */
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -12,12 +11,12 @@ namespace EmlakPortali.Models
 {
     public class Property
     {
-        [Key]
+        [Key] // Primary Key: Her ilanın 1, 2, 3... diye otomatik artan benzersiz kimlik numarası
         public int Id { get; set; }
 
-        [Required]
-        [StringLength(30)]
-        [Display(Name = "İlan No")]
+        [Required]             // Boş bırakılamaz (NOT NULL)
+        [StringLength(30)]     // En fazla 30 karakter uzunluğunda olabilir
+        [Display(Name = "İlan No")] // Ekranda etiket olarak yazacak Türkçe isim
         public string ListingCode { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "İlan başlığı zorunludur.")]
@@ -30,14 +29,14 @@ namespace EmlakPortali.Models
         public string Description { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Fiyat alanı zorunludur.")]
-        [Column(TypeName = "decimal(18,2)")]
+        [Column(TypeName = "decimal(18,2)")] // SQL Server'da kuruşlu para formatı (18 basamak, 2 ondalık)
         [Display(Name = "Fiyat (₺)")]
         public decimal Price { get; set; }
 
         [Required(ErrorMessage = "İşlem türü seçilmelidir.")]
         [StringLength(30)]
         [Display(Name = "İşlem Türü")]
-        public string ListingType { get; set; } = "Satılık"; // Satılık | Kiralık
+        public string ListingType { get; set; } = "Satılık"; // "Satılık" veya "Kiralık"
 
         [Required(ErrorMessage = "Metrekare alanı zorunludur.")]
         [Display(Name = "Brüt m²")]
@@ -76,6 +75,7 @@ namespace EmlakPortali.Models
         [Display(Name = "Danışman Telefon")]
         public string AgentPhone { get; set; } = "0532 000 00 45";
 
+        // bool = Sadece true (Evet) veya false (Hayır) değeri alır (AJAX switch butonları bunları değiştirir)
         [Display(Name = "Vitrin İlanı mı?")]
         public bool IsFeatured { get; set; } = false;
 
@@ -85,10 +85,11 @@ namespace EmlakPortali.Models
         [Display(Name = "Eklenme Tarihi")]
         public DateTime CreatedAt { get; set; } = DateTime.Now;
 
-        // İlişkiler (Foreign Keys)
+        // FOREIGN KEY (YABANCI ANAHTAR) İLİŞKİLERİ:
+        // Bu ilan hangi kategoriye, hangi ile ve hangi ilçeye bağlı?
         [Display(Name = "Kategori")]
-        public int CategoryId { get; set; }
-        public Category? Category { get; set; }
+        public int CategoryId { get; set; } // Veritabanında tutulan Kategori ID numarası
+        public Category? Category { get; set; } // Include() ile gelen Kategori nesnesi (Navigation Property)
 
         [Display(Name = "İl")]
         public int CityId { get; set; }
@@ -98,6 +99,7 @@ namespace EmlakPortali.Models
         public int DistrictId { get; set; }
         public District? District { get; set; }
 
+        // Bu ilana bağlı özellikler (PropertyFeatures) ve gelen müşteri mesajları (Inquiries)
         public ICollection<PropertyFeature> PropertyFeatures { get; set; } = new List<PropertyFeature>();
         public ICollection<Inquiry> Inquiries { get; set; } = new List<Inquiry>();
     }
