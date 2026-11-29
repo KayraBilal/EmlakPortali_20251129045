@@ -1,4 +1,5 @@
-/*
+﻿/*
+  KULLANILAN DİL: C# (C-Sharp) | KATMAN: VERİTABANI KALIBI (SQL Server Tablo Şablonu)
   BU DOSYA NE İŞE YARAR? (Models/AppUser.cs — YÖNETİCİLER / KULLANICILAR TABLOSU)
   -------------------------------------------------------------------------------
   SQL Server'daki "AppUsers" tablosunun kalıbıdır.

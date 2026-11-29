@@ -1,4 +1,5 @@
-/*
+﻿/*
+  KULLANILAN DİL: C# (C-Sharp) | KATMAN: VERİTABANI İŞÇİSİ (Repository Katmanı)
   BU DOSYA NE İŞE YARAR? (Repositories/PropertyRepository.cs — İLANLARA ÖZEL ARŞİV GÖREVLİSİ)
   -------------------------------------------------------------------------------------------
   GenericRepository<Property>'nin bütün metotlarını miras alır; üstüne ilanlara özel

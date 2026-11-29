@@ -1,4 +1,5 @@
-/*
+﻿/*
+  KULLANILAN DİL: C# (C-Sharp) | KATMAN: EKRAN / FORM VERİ PAKETİ (Veritabanı tablosu değildir)
   BU DOSYA NE İŞE YARAR? (ViewModels/DashboardViewModel.cs — DASHBOARD ÖZET PAKETİ)
   ---------------------------------------------------------------------------------
   Veritabanı tablosu DEĞİLDİR. Yönetim panelinin ilk ekranında (Views/Admin/Index.cshtml)

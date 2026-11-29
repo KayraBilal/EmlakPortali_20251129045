@@ -1,4 +1,5 @@
-/*
+﻿/*
+  KULLANILAN DİL: C# (C-Sharp) | KATMAN: VERİTABANI İŞÇİSİ (Repository Katmanı)
   BU DOSYA NE İŞE YARAR? (Repositories/CategoryRepository.cs — KATEGORİLERE ÖZEL ARŞİV GÖREVLİSİ)
   -----------------------------------------------------------------------------------------------
   GenericRepository'ye ek olarak her kategorinin (Konut, Villa, Arsa vb.) içinde kaç tane

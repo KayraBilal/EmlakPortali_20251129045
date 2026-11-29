@@ -1,4 +1,5 @@
-/*
+﻿/*
+  KULLANILAN DİL: C# (C-Sharp) | KATMAN: EKRAN / FORM VERİ PAKETİ (Veritabanı tablosu değildir)
   BU DOSYA NE İŞE YARAR? (ViewModels/PropertyFormViewModel.cs — İLAN FORMU PAKETİ)
   --------------------------------------------------------------------------------
   Veritabanı tablosu DEĞİLDİR. İlan Ekle (CreateProperty) ve İlan Düzenle (EditProperty)

@@ -1,4 +1,5 @@
-/*
+﻿/*
+  KULLANILAN DİL: C# (C-Sharp) | KATMAN: VERİTABANI KALIBI (SQL Server Tablo Şablonu)
   BU DOSYA NE İŞE YARAR? (Models/Property.cs — İLANLAR VERİTABANI TABLOSU)
   ------------------------------------------------------------------------
   SQL Server'daki "Properties" (Emlak İlanları) tablosunun BOŞ KALIBIDIR.

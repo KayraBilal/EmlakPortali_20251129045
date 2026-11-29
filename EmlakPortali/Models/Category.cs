@@ -1,4 +1,5 @@
-/*
+﻿/*
+  KULLANILAN DİL: C# (C-Sharp) | KATMAN: VERİTABANI KALIBI (SQL Server Tablo Şablonu)
   BU DOSYA NE İŞE YARAR? (Models/Category.cs — KATEGORİLER VERİTABANI TABLOSU)
   ----------------------------------------------------------------------------
   SQL Server'daki "Categories" tablosunun kalıbıdır (Konut, Villa, İş Yeri, Arsa, Yazlık).

@@ -1,4 +1,5 @@
-/*
+﻿/*
+  KULLANILAN DİL: C# (C-Sharp) | KATMAN: EKRAN / FORM VERİ PAKETİ (Veritabanı tablosu değildir)
   BU DOSYA NE İŞE YARAR? (ViewModels/UserFormViewModel.cs — YENİ YÖNETİCİ FORM PAKETİ)
   ------------------------------------------------------------------------------------
   Veritabanı tablosu DEĞİLDİR. Views/Admin/Users.cshtml sayfasındaki "Yeni Yönetici Ekle"

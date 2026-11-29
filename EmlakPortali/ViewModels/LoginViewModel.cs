@@ -1,4 +1,5 @@
-/*
+﻿/*
+  KULLANILAN DİL: C# (C-Sharp) | KATMAN: EKRAN / FORM VERİ PAKETİ (Veritabanı tablosu değildir)
   BU DOSYA NE İŞE YARAR? (ViewModels/LoginViewModel.cs — GİRİŞ EKRANI FORM PAKETİ)
   --------------------------------------------------------------------------------
   Veritabanı tablosu DEĞİLDİR. Sadece giriş ekranındaki (Views/Account/Login.cshtml)

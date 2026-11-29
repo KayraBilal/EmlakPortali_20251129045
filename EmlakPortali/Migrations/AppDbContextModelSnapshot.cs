@@ -1,4 +1,5 @@
 ﻿/*
+  KULLANILAN DİL: C# (C-Sharp) | KATMAN: CODE-FIRST VERİTABANI KURULUM PLANI (Otomatik üretildi)
   BU DOSYA NE İŞE YARAR? (AppDbContextModelSnapshot.cs — VERİTABANININ SON FOTOĞRAFI)
   -----------------------------------------------------------------------------------
   - "Snapshot" (anlık fotoğraf) demektir. Veritabanımızın şu anki en güncel halinin

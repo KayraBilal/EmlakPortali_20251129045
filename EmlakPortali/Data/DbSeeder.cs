@@ -1,4 +1,5 @@
-/*
+﻿/*
+  KULLANILAN DİL: C# (C-Sharp) | KATMAN: VERİTABANI KÖPRÜSÜ (C# <-> SQL Server)
   BU DOSYA NE İŞE YARAR? (Data/DbSeeder.cs — BOŞ VERİTABANINA İLK VERİLERİ EKEN DOSYA)
   ------------------------------------------------------------------------------------
   Proje başka bir bilgisayarda (örneğin okul laboratuvarında) ilk kez açıldığında veritabanı

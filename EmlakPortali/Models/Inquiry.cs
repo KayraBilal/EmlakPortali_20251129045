@@ -1,4 +1,5 @@
-/*
+﻿/*
+  KULLANILAN DİL: C# (C-Sharp) | KATMAN: VERİTABANI KALIBI (SQL Server Tablo Şablonu)
   BU DOSYA NE İŞE YARAR? (Models/Inquiry.cs — MÜŞTERİ TALEPLERİ TABLOSU)
   ----------------------------------------------------------------------
   SQL Server'daki "Inquiries" tablosunun kalıbıdır.

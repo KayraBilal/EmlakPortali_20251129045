@@ -1,4 +1,5 @@
 ﻿/*
+  KULLANILAN DİL: C# (C-Sharp) | KATMAN: CODE-FIRST VERİTABANI KURULUM PLANI (Otomatik üretildi)
   BU DOSYA NE İŞE YARAR? (InitialCreate.Designer.cs — OTOMATİK YARDIMCI DOSYA)
   ----------------------------------------------------------------------------
   - Entity Framework Core tarafından "add-migration" komutuyla otomatik üretilen teknik

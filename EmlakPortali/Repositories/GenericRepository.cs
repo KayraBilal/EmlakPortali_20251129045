@@ -1,4 +1,5 @@
-/*
+﻿/*
+  KULLANILAN DİL: C# (C-Sharp) | KATMAN: VERİTABANI İŞÇİSİ (Repository Katmanı)
   BU DOSYA NE İŞE YARAR? (Repositories/GenericRepository.cs — ORTAK VERİTABANI İŞÇİSİ)
   ------------------------------------------------------------------------------------
   Kısaca: ARŞİV GÖREVLİSİDİR. AppDbContext telefonunu eline alıp SQL Server ile konuşur.

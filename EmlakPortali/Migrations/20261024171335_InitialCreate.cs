@@ -1,4 +1,5 @@
 ﻿/*
+  KULLANILAN DİL: C# (C-Sharp) | KATMAN: CODE-FIRST VERİTABANI KURULUM PLANI (Otomatik üretildi)
   BU DOSYA NE İŞE YARAR? (Migrations/20261024171335_InitialCreate.cs — CODE-FIRST TABLO PLANI)
   --------------------------------------------------------------------------------------------
   - Bu dosyayı yazılımcı elle yazmaz! Models klasöründeki C# sınıflarımızı yazdıktan sonra

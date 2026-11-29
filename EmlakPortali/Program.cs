@@ -1,4 +1,5 @@
-/*
+﻿/*
+  KULLANILAN DİL: C# (C-Sharp) | KATMAN: BACKEND (Arka Plan)
   BU DOSYA NE İŞE YARAR? (Program.cs — ANA ŞALTER / BAŞLANGIÇ DOSYASI)
   --------------------------------------------------------------------
   Projeyi çalıştırdığında ilk çalışan ana dosyadır. Bütün sistem parçaları burada açılır.

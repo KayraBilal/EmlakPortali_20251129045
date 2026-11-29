@@ -1,4 +1,5 @@
-/*
+﻿/*
+  KULLANILAN DİL: C# (C-Sharp) | KATMAN: VERİTABANI İŞÇİSİ (Repository Katmanı)
   BU DOSYA NE İŞE YARAR? (Repositories/IRepository.cs — ARŞİV GÖREVLİSİNİN İŞ LİSTESİ)
   ------------------------------------------------------------------------------------
   Repository deseninin sözleşmesidir (Interface). Asıl kodları GenericRepository.cs içindedir.

@@ -1,4 +1,5 @@
-/*
+﻿/*
+  KULLANILAN DİL: C# (C-Sharp) | KATMAN: VERİTABANI KALIBI (SQL Server Tablo Şablonu)
   BU DOSYA NE İŞE YARAR? (Models/City.cs — İL VE İLÇE VERİTABANI TABLOLARI)
   -------------------------------------------------------------------------
   SQL Server'daki "Cities" (İller) ve "Districts" (İlçeler) tablolarının kalıbıdır.

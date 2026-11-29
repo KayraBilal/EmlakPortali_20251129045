@@ -1,4 +1,5 @@
-/*
+﻿/*
+  KULLANILAN DİL: C# (C-Sharp) | KATMAN: VERİTABANI KALIBI (SQL Server Tablo Şablonu)
   BU DOSYA NE İŞE YARAR? (Models/Feature.cs — İLAN ÖZELLİKLERİ TABLOLARI)
   -----------------------------------------------------------------------
   SQL Server'daki "Features" (Asansör, Otopark, Havuz vb.) ve hangi ilanda hangi özelliklerin

@@ -1,4 +1,5 @@
-/*
+﻿/*
+  KULLANILAN DİL: C# (C-Sharp) | KATMAN: BACKEND (Arka Plan)
   BU DOSYA NE İŞE YARAR? (Controllers/AccountController.cs — ARKA PLAN / BACKEND)
   ------------------------------------------------------------------------------
   Kısaca: KAPIDAKİ GÜVENLİK GÖREVLİSİDİR (Giriş - Çıkış - Cookie Bileti).

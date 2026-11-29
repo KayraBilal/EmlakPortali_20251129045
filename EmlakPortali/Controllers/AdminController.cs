@@ -1,4 +1,5 @@
-/*
+﻿/*
+  KULLANILAN DİL: C# (C-Sharp) | KATMAN: BACKEND (Arka Plan)
   BU DOSYA NE İŞE YARAR? (Controllers/AdminController.cs — ARKA PLAN / BACKEND)
   ----------------------------------------------------------------------------
   Kısaca: YÖNETİM PANELİNİN BEYNİDİR (PATRONUN ODASI).

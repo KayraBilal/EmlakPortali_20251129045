@@ -1,4 +1,5 @@
-/*
+﻿/*
+  KULLANILAN DİL: C# (C-Sharp) | KATMAN: VERİTABANI KÖPRÜSÜ (C# <-> SQL Server)
   BU DOSYA NE İŞE YARAR? (Data/AppDbContext.cs — C# İLE SQL SERVER ARASINDAKİ TERCÜMAN)
   -------------------------------------------------------------------------------------
   - SQL Server ayrı bir veritabanı programıdır (SQL dili konuşur). Sitemiz ise C# konuşur.
