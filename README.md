@@ -4,7 +4,7 @@
 
 - Öğrenci: Bilal Şafak - 20251129045
 - Konu: Emlak Portalı (öğrenci numarasının son hanesi 5)
-- Tanıtım videosu: https://www.youtube.com/watch?v=VIDEO_LINKI
+- Tanıtım videosu: https://youtu.be/6mlsKSceR8E
 
 ## Proje Hakkında
 
