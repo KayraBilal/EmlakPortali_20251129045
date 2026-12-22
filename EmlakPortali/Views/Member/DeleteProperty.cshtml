@@ -1,0 +1,23 @@
+@{
+    ViewData["Title"] = "İlan Sil";
+}
+@model PropertyModel
+<div class="container py-4">
+    <div class="row">
+        <div class="col-lg-3">
+            <partial name="_MemberMenu" />
+        </div>
+        <div class="col-lg-9">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5>@Model.ListingCode numaralı "@Model.Title" ilanınız silinecektir, onaylıyor musunuz?</h5>
+                    <form method="post" asp-action="DeleteProperty" class="mt-3">
+                        <input type="hidden" asp-for="Id" />
+                        <button type="submit" class="btn btn-danger">Sil</button>
+                        <a asp-action="MyProperties" class="btn btn-secondary">Vazgeç</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,122 @@
+@{
+    ViewData["Title"] = Model.Title;
+    var features = ViewBag.Features as List<string>;
+    var similar = ViewBag.Similar as List<PropertyModel>;
+    InquiryModel inquiry = ViewBag.Inquiry;
+    bool isFavorite = ViewBag.IsFavorite;
+}
+@model PropertyModel
+
+<div class="container py-4">
+    <nav class="small mb-2">
+        <a asp-action="Index">Ana Sayfa</a> /
+        <a asp-action="Listings" asp-route-CategoryId="@Model.CategoryId">@Model.CategoryName</a> /
+        <span class="text-muted">@Model.ListingCode</span>
+    </nav>
+    <div class="d-flex justify-content-between align-items-start mb-3">
+        <div>
+            <h3 class="mb-1">@Model.Title</h3>
+            <div class="text-muted"><i class="bi bi-geo-alt"></i> @Model.Address</div>
+        </div>
+        <div class="text-end">
+            <div class="fs-3 fw-bold text-success">@Model.Price.ToString("N0") TL</div>
+            <span class="badge @(Model.ListingType == "Satılık" ? "bg-success" : "bg-primary")">@Model.ListingType</span>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8 mb-4">
+            <img src="@Model.PhotoSrc" class="detail-photo rounded shadow-sm mb-3" alt="@Model.Title" />
+
+            <div class="card shadow-sm mb-3">
+                <div class="card-body">
+                    <h5>İlan Bilgileri</h5>
+                    <table class="table table-sm mb-0">
+                        <tr><th style="width:200px">İlan No</th><td>@Model.ListingCode</td></tr>
+                        <tr><th>İlan Tarihi</th><td>@Model.Created.ToString("dd.MM.yyyy")</td></tr>
+                        <tr><th>Kategori</th><td>@Model.CategoryName</td></tr>
+                        <tr><th>İl / İlçe</th><td>@Model.CityName / @Model.DistrictName</td></tr>
+                        <tr><th>Metrekare</th><td>@Model.SquareMeters m²</td></tr>
+                        <tr><th>Oda Sayısı</th><td>@Model.RoomCount</td></tr>
+                        <tr><th>Bina Yaşı</th><td>@Model.BuildingAge</td></tr>
+                        <tr><th>Bulunduğu Kat</th><td>@Model.FloorNumber</td></tr>
+                        <tr><th>Isıtma</th><td>@Model.HeatingType</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mb-3">
+                <div class="card-body">
+                    <h5>Açıklama</h5>
+                    <p class="mb-0">@Model.Description</p>
+                </div>
+            </div>
+
+            @if (features.Count > 0)
+            {
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5>Özellikler</h5>
+                        <div class="row">
+                            @foreach (var item in features)
+                            {
+                                <div class="col-md-4"><i class="bi bi-check2-circle text-success"></i> @item</div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow-sm mb-3">
+                <div class="card-body">
+                    <h6 class="text-muted mb-1">İlan Sahibi</h6>
+                    <div class="fw-bold">@(Model.UserFullName ?? "Emlak Portalı")</div>
+                    @if (!string.IsNullOrEmpty(Model.UserPhoneNumber))
+                    {
+                        <div><i class="bi bi-telephone"></i> @Model.UserPhoneNumber</div>
+                    }
+                    <button class="btn btn-outline-danger btn-sm mt-3 w-100 favorite" data-id="@Model.Id">
+                        <i class="bi @(isFavorite ? "bi-heart-fill text-danger" : "bi-heart")"></i> Favorilere Ekle / Çıkar
+                    </button>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h6 class="mb-3">Bu ilan hakkında bilgi alın</h6>
+                    <form asp-action="SendInquiry" method="post">
+                        <input type="hidden" name="PropertyId" value="@Model.Id" />
+                        <div class="mb-2">
+                            <input name="FullName" value="@inquiry.FullName" class="form-control form-control-sm" placeholder="Adınız Soyadınız" required />
+                        </div>
+                        <div class="mb-2">
+                            <input name="Email" value="@inquiry.Email" type="email" class="form-control form-control-sm" placeholder="E-Posta" required />
+                        </div>
+                        <div class="mb-2">
+                            <input name="Phone" value="@inquiry.Phone" class="form-control form-control-sm" placeholder="Telefon" required />
+                        </div>
+                        <div class="mb-2">
+                            <textarea name="Message" class="form-control form-control-sm" rows="4" required>Merhaba, @Model.ListingCode numaralı ilanınızla ilgileniyorum. Detaylı bilgi alabilir miyim?</textarea>
+                        </div>
+                        <button type="submit" class="btn btn-success btn-sm w-100">Gönder</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (similar.Count > 0)
+    {
+        <h5 class="mt-4 mb-3">Benzer İlanlar</h5>
+        <div class="row g-4">
+            @foreach (var item in similar)
+            {
+                <div class="col-md-4">
+                    <partial name="_PropertyCard" model="item" />
+                </div>
+            }
+        </div>
+    }
+</div>

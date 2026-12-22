@@ -1,0 +1,86 @@
+@{
+    ViewData["Title"] = "Ana Sayfa";
+    var featured = ViewBag.Featured as List<PropertyModel>;
+    var categories = ViewBag.Categories as List<CategoryModel>;
+}
+@model List<PropertyModel>
+
+<section class="hero">
+    <div class="container">
+        <h1 class="fw-bold">Hayalinizdeki evi bulun</h1>
+        <p class="lead mb-4">Yayında @ViewBag.PropertyCount ilan var. Satılık ve kiralık ilanlar arasında arama yapın.</p>
+        <form asp-action="Listings" method="get" class="bg-white rounded p-3 shadow">
+            <div class="row g-2">
+                <div class="col-md-2">
+                    <select name="ListingType" class="form-select">
+                        <option value="">Satılık / Kiralık</option>
+                        <option>Satılık</option>
+                        <option>Kiralık</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <select name="CategoryId" class="form-select">
+                        <option value="">Tüm Kategoriler</option>
+                        @foreach (var item in categories)
+                        {
+                            <option value="@item.Id">@item.Name</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <select name="CityId" class="form-select" asp-items="ViewBag.Cities">
+                        <option value="">Tüm İller</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <input type="text" name="Text" class="form-control" placeholder="Başlık, ilan no veya adres" />
+                </div>
+                <div class="col-md-2 d-grid">
+                    <button type="submit" class="btn btn-success"><i class="bi bi-search"></i> Ara</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+
+<div class="container py-5">
+    <h4 class="mb-3">Kategoriler</h4>
+    <div class="row g-3 mb-5">
+        @foreach (var item in categories)
+        {
+            <div class="col-6 col-md">
+                <a asp-action="Listings" asp-route-CategoryId="@item.Id" class="card category-box text-center text-dark text-decoration-none p-3 h-100">
+                    <i class="bi @item.Icon fs-2"></i>
+                    <div class="fw-semibold">@item.Name</div>
+                    <small>@item.PropertyCount ilan</small>
+                </a>
+            </div>
+        }
+    </div>
+
+    @if (featured.Count > 0)
+    {
+        <h4 class="mb-3">Vitrin İlanları</h4>
+        <div class="row g-4 mb-5">
+            @foreach (var item in featured)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <partial name="_PropertyCard" model="item" />
+                </div>
+            }
+        </div>
+    }
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="mb-0">Son Eklenen İlanlar</h4>
+        <a asp-action="Listings" class="btn btn-outline-success btn-sm">Tümünü Gör</a>
+    </div>
+    <div class="row g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-6 col-lg-4">
+                <partial name="_PropertyCard" model="item" />
+            </div>
+        }
+    </div>
+</div>

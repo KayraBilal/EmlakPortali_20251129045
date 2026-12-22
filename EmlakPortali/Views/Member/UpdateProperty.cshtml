@@ -1,0 +1,27 @@
+@{
+    ViewData["Title"] = "İlan Düzenle";
+}
+@model PropertyModel
+<div class="container py-4">
+    <div class="row">
+        <div class="col-lg-3">
+            <partial name="_MemberMenu" />
+        </div>
+        <div class="col-lg-9">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h4 class="mb-3">İlan Düzenle - @Model.ListingCode</h4>
+                    <form asp-action="UpdateProperty" method="post" enctype="multipart/form-data">
+                        <partial name="_PropertyForm" model="Model" />
+                        <button type="submit" class="btn btn-primary">Kaydet</button>
+                        <a asp-action="MyProperties" class="btn btn-secondary">Vazgeç</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <partial name="_DistrictScript" />
+}

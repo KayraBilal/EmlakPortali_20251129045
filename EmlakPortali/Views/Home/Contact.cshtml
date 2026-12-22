@@ -1,0 +1,60 @@
+@{
+    ViewData["Title"] = "İletişim";
+}
+@model InquiryModel
+<div class="container py-5">
+    <div class="row">
+        <div class="col-md-5 mb-4">
+            <h2 class="mb-3">İletişim</h2>
+            <p>Sorularınız ve ilan vermek istediğiniz gayrimenkuller için bizimle iletişime geçebilirsiniz.</p>
+            <ul class="list-unstyled">
+                <li class="mb-2"><i class="bi bi-geo-alt text-success"></i> Caferağa Mah. Moda Cad. No:10 Kadıköy / İstanbul</li>
+                <li class="mb-2"><i class="bi bi-telephone text-success"></i> 0216 000 00 00</li>
+                <li class="mb-2"><i class="bi bi-envelope text-success"></i> info@emlakportali.com</li>
+                <li class="mb-2"><i class="bi bi-clock text-success"></i> Hafta içi 09:00 - 18:00</li>
+            </ul>
+        </div>
+        <div class="col-md-7">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <form asp-action="Contact" method="post">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="FullName" class="form-label"></label>
+                                <input asp-for="FullName" class="form-control" />
+                                <span class="text-danger" asp-validation-for="FullName"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Phone" class="form-label"></label>
+                                <input asp-for="Phone" class="form-control" />
+                                <span class="text-danger" asp-validation-for="Phone"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Email" class="form-label"></label>
+                                <input asp-for="Email" class="form-control" />
+                                <span class="text-danger" asp-validation-for="Email"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Subject" class="form-label"></label>
+                                <select asp-for="Subject" class="form-select">
+                                    <option>Genel</option>
+                                    <option>İlan Vermek İstiyorum</option>
+                                    <option>Öneri / Şikayet</option>
+                                </select>
+                            </div>
+                            <div class="col-12 mb-3">
+                                <label asp-for="Message" class="form-label"></label>
+                                <textarea asp-for="Message" class="form-control" rows="5"></textarea>
+                                <span class="text-danger" asp-validation-for="Message"></span>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-success">Gönder</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

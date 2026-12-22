@@ -1,0 +1,10 @@
+@{
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+}
+<div class="list-group shadow-sm mb-4">
+    <a asp-controller="Member" asp-action="MyProperties" class="list-group-item list-group-item-action @(action == "MyProperties" ? "active" : "")"><i class="bi bi-houses"></i> İlanlarım</a>
+    <a asp-controller="Member" asp-action="AddProperty" class="list-group-item list-group-item-action @(action == "AddProperty" ? "active" : "")"><i class="bi bi-plus-circle"></i> Yeni İlan Ver</a>
+    <a asp-controller="Member" asp-action="Favorites" class="list-group-item list-group-item-action @(action == "Favorites" ? "active" : "")"><i class="bi bi-heart"></i> Favorilerim</a>
+    <a asp-controller="Member" asp-action="MyInquiries" class="list-group-item list-group-item-action @(action == "MyInquiries" ? "active" : "")"><i class="bi bi-envelope"></i> Mesajlarım</a>
+    <a asp-controller="Account" asp-action="Profile" class="list-group-item list-group-item-action"><i class="bi bi-person"></i> Profilim</a>
+</div>

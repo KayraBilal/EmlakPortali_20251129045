@@ -1,0 +1,99 @@
+@{
+    ViewData["Title"] = "İlanlar";
+    var properties = ViewBag.Properties as List<PropertyModel>;
+    var rooms = new[] { "1+0", "1+1", "2+1", "3+1", "4+1", "5+1", "5+2", "6+1" };
+}
+@model SearchModel
+
+<div class="container py-4">
+    <div class="row">
+        <div class="col-lg-3 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-white fw-bold">Filtrele</div>
+                <div class="card-body">
+                    <form asp-action="Listings" method="get">
+                        <div class="mb-2">
+                            <label class="form-label small">Kelime</label>
+                            <input asp-for="Text" class="form-control form-control-sm" placeholder="Başlık, ilan no..." />
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small">İlan Tipi</label>
+                            <select asp-for="ListingType" class="form-select form-select-sm">
+                                <option value="">Hepsi</option>
+                                <option>Satılık</option>
+                                <option>Kiralık</option>
+                            </select>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small">Kategori</label>
+                            <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-select form-select-sm">
+                                <option value="">Hepsi</option>
+                            </select>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small">İl</label>
+                            <select asp-for="CityId" asp-items="ViewBag.Cities" class="form-select form-select-sm" id="cbCity">
+                                <option value="0">Hepsi</option>
+                            </select>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small">İlçe</label>
+                            <select asp-for="DistrictId" asp-items="ViewBag.Districts" class="form-select form-select-sm" id="cbDistrict">
+                                <option value="0">Hepsi</option>
+                            </select>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small">Oda Sayısı</label>
+                            <select asp-for="RoomCount" class="form-select form-select-sm">
+                                <option value="">Hepsi</option>
+                                @foreach (var r in rooms)
+                                {
+                                    <option>@r</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small">Fiyat (TL)</label>
+                            <div class="input-group input-group-sm">
+                                <input asp-for="MinPrice" asp-format="{0:0}" type="number" class="form-control" placeholder="En az" />
+                                <input asp-for="MaxPrice" asp-format="{0:0}" type="number" class="form-control" placeholder="En çok" />
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small">Sıralama</label>
+                            <select asp-for="Sort" class="form-select form-select-sm">
+                                <option value="">En yeni</option>
+                                <option value="price_asc">Fiyat (artan)</option>
+                                <option value="price_desc">Fiyat (azalan)</option>
+                                <option value="m2_desc">Metrekare (büyükten)</option>
+                            </select>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-sm">Ara</button>
+                            <a asp-action="Listings" class="btn btn-outline-secondary btn-sm">Temizle</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-9">
+            <h5 class="mb-3">@properties.Count ilan bulundu</h5>
+            @if (properties.Count == 0)
+            {
+                <div class="alert alert-warning">Aradığınız kriterlere uygun ilan bulunamadı.</div>
+            }
+            <div class="row g-4">
+                @foreach (var item in properties)
+                {
+                    <div class="col-md-6 col-xl-4">
+                        <partial name="_PropertyCard" model="item" />
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    <partial name="_DistrictScript" />
+}

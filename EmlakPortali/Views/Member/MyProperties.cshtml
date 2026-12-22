@@ -1,0 +1,68 @@
+@{
+    ViewData["Title"] = "İlanlarım";
+}
+@model List<PropertyModel>
+<div class="container py-4">
+    <div class="row">
+        <div class="col-lg-3">
+            <partial name="_MemberMenu" />
+        </div>
+        <div class="col-lg-9">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="mb-0">İlanlarım</h4>
+                <a asp-action="AddProperty" class="btn btn-success btn-sm">Yeni İlan Ver</a>
+            </div>
+            @if (Model.Count == 0)
+            {
+                <div class="alert alert-info">Henüz ilanınız bulunmuyor.</div>
+            }
+            else
+            {
+                <div class="table-responsive bg-white shadow-sm rounded">
+                    <table class="table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>İlan</th>
+                                <th>Fiyat</th>
+                                <th>Durumu</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td><img src="@item.PhotoSrc" style="width:80px;height:55px;object-fit:cover" class="rounded" /></td>
+                                    <td>
+                                        <div class="fw-semibold">@item.Title</div>
+                                        <small class="text-muted">@item.ListingCode - @item.CityName / @item.DistrictName</small>
+                                    </td>
+                                    <td>@item.Price.ToString("N0") TL</td>
+                                    <td>
+                                        @if (item.IsActive)
+                                        {
+                                            <span class="badge bg-success">Yayında</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning text-dark">Onay Bekliyor</span>
+                                        }
+                                    </td>
+                                    <td class="text-nowrap">
+                                        @if (item.IsActive)
+                                        {
+                                            <a asp-controller="Home" asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-secondary btn-sm">Gör</a>
+                                        }
+                                        <a asp-action="UpdateProperty" asp-route-id="@item.Id" class="btn btn-primary btn-sm">Düzenle</a>
+                                        <a asp-action="DeleteProperty" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Sil</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>

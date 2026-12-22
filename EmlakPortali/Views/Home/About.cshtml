@@ -1,0 +1,40 @@
+@{
+    ViewData["Title"] = "Hakkımızda";
+}
+<div class="container py-5">
+    <div class="row align-items-center">
+        <div class="col-md-6 mb-4">
+            <h2 class="mb-3">Hakkımızda</h2>
+            <p>
+                Emlak Portalı; satılık ve kiralık daire, villa, iş yeri ve arsa ilanlarının yayınlandığı bir ilan sitesidir.
+                Ziyaretçiler ilanları il, ilçe, kategori, fiyat ve oda sayısına göre filtreleyerek arayabilir.
+            </p>
+            <p>
+                Üye olan kullanıcılar ilanları favorilerine ekleyebilir, ilan sahiplerine mesaj gönderebilir ve kendi ilanlarını ücretsiz yayınlayabilir.
+                Üyelerin verdiği ilanlar, danışmanlarımız tarafından kontrol edildikten sonra yayına alınır.
+            </p>
+        </div>
+        <div class="col-md-6">
+            <div class="row g-3 text-center">
+                <div class="col-4">
+                    <div class="card p-3 shadow-sm">
+                        <div class="fs-2 fw-bold text-success">@ViewBag.PropertyCount</div>
+                        <small>Aktif İlan</small>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="card p-3 shadow-sm">
+                        <div class="fs-2 fw-bold text-success">@ViewBag.CityCount</div>
+                        <small>İl</small>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="card p-3 shadow-sm">
+                        <div class="fs-2 fw-bold text-success">@ViewBag.UserCount</div>
+                        <small>Üye</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
