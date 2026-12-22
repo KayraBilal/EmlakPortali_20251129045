@@ -39,7 +39,7 @@
                     </td>
                     <td>@item.Message</td>
                     <td>
-                        <button class="btn btn-sm read @(item.IsRead ? "btn-success" : "btn-danger")" data-id="@item.Id">
+                        <button class="btn btn-sm read @(item.IsRead ? "btn-light border" : "btn-primary")" data-id="@item.Id">
                             @(item.IsRead ? "Okundu" : "Yeni")
                         </button>
                     </td>
@@ -59,10 +59,10 @@
                 type: "POST",
                 success: function (d) {
                     if (d.status) {
-                        if (btn.hasClass("btn-danger")) {
-                            btn.removeClass("btn-danger").addClass("btn-success").html("Okundu");
+                        if (btn.hasClass("btn-primary")) {
+                            btn.removeClass("btn-primary").addClass("btn-light border").html("Okundu");
                         } else {
-                            btn.removeClass("btn-success").addClass("btn-danger").html("Yeni");
+                            btn.removeClass("btn-light border").addClass("btn-primary").html("Yeni");
                         }
                     }
                     $("#divResult")

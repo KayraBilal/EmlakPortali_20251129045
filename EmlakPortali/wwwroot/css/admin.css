@@ -1,0 +1,168 @@
+/* SB Admin 2 temasinin renkleri, sitenin lacivert-yesil renklerine uyduruldu */
+body {
+    font-family: 'Inter', sans-serif;
+    color: #1e293b;
+}
+
+#content-wrapper {
+    background-color: #f1f5f9;
+}
+
+a {
+    color: #047857;
+}
+
+    a:hover {
+        color: #065f46;
+    }
+
+/* yan menu ve giris sayfasi arka plani */
+.bg-gradient-primary {
+    background-color: #0f172a;
+    background-image: linear-gradient(180deg, #0f172a 10%, #1e293b 100%);
+}
+
+.sidebar .nav-item .nav-link {
+    border-radius: .6rem;
+    margin: 0 .6rem;
+    width: auto;
+}
+
+.sidebar-dark .nav-item .nav-link {
+    color: #cbd5e1;
+}
+
+    .sidebar-dark .nav-item .nav-link i {
+        color: #94a3b8;
+    }
+
+    .sidebar-dark .nav-item .nav-link:hover {
+        background-color: rgba(255, 255, 255, .06);
+    }
+
+.sidebar-dark .nav-item.active .nav-link {
+    background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+    color: #fff;
+}
+
+    .sidebar-dark .nav-item.active .nav-link i {
+        color: #fff;
+    }
+
+.sidebar-dark .sidebar-heading {
+    color: #64748b;
+}
+
+.sidebar-dark hr.sidebar-divider {
+    border-top-color: rgba(255, 255, 255, .08);
+}
+
+/* kartlar */
+.card {
+    border-color: #e2e8f0;
+    border-radius: .75rem;
+}
+
+    .card .card-header {
+        background-color: #fff;
+        border-bottom-color: #e2e8f0;
+    }
+
+.shadow {
+    box-shadow: 0 2px 10px rgba(15, 23, 42, .06) !important;
+}
+
+.text-primary {
+    color: #047857 !important;
+}
+
+.text-success {
+    color: #0d9488 !important;
+}
+
+.text-info {
+    color: #475569 !important;
+}
+
+.text-warning {
+    color: #d97706 !important;
+}
+
+.border-left-primary {
+    border-left-color: #059669 !important;
+}
+
+.border-left-success {
+    border-left-color: #0d9488 !important;
+}
+
+.border-left-info {
+    border-left-color: #64748b !important;
+}
+
+.border-left-warning {
+    border-left-color: #f59e0b !important;
+}
+
+/* butonlar */
+.btn {
+    border-radius: .45rem;
+}
+
+.btn-primary {
+    background-color: #059669;
+    border-color: #059669;
+}
+
+    .btn-primary:hover, .btn-primary:focus, .btn-primary:active {
+        background-color: #047857 !important;
+        border-color: #047857 !important;
+    }
+
+.btn-success {
+    background-color: #10b981;
+    border-color: #10b981;
+}
+
+    .btn-success:hover {
+        background-color: #059669;
+        border-color: #059669;
+    }
+
+.btn-info {
+    background-color: #475569;
+    border-color: #475569;
+}
+
+.bg-success {
+    background-color: #10b981 !important;
+}
+
+.bg-info {
+    background-color: #64748b !important;
+}
+
+.form-control:focus {
+    border-color: #6ee7b7;
+    box-shadow: 0 0 0 .2rem rgba(16, 185, 129, .15);
+}
+
+.custom-control-input:checked ~ .custom-control-label::before {
+    background-color: #059669;
+    border-color: #059669;
+}
+
+.table td, .table th {
+    vertical-align: middle;
+    border-top-color: #e2e8f0;
+}
+
+.table thead th {
+    border-bottom-color: #e2e8f0;
+    color: #475569;
+    font-size: .85rem;
+}
+
+.scroll-to-top {
+    background: rgba(15, 23, 42, .6);
+}

@@ -103,11 +103,11 @@
                         <td>
                             @if (item.IsRead)
                             {
-                                <span class="badge bg-success text-white">Okundu</span>
+                                <span class="badge bg-light border text-secondary">Okundu</span>
                             }
                             else
                             {
-                                <span class="badge bg-danger text-white">Yeni</span>
+                                <span class="badge bg-warning text-dark">Yeni</span>
                             }
                         </td>
                     </tr>
@@ -132,7 +132,7 @@
                 labels: @Html.Raw(Json.Serialize(Model.Categories.Select(c => c.Name))),
                 datasets: [{
                     label: "İlan Sayısı",
-                    backgroundColor: "#4e73df",
+                    backgroundColor: "#10b981",
                     data: @Html.Raw(Json.Serialize(Model.Categories.Select(c => c.PropertyCount)))
                 }]
             },
@@ -188,7 +188,7 @@
         // Inquiry HUB
         connectionHub.on("onInquiryAdd", (d, fullName) => {
             $("#inquiryCount").html(d);
-            $("#tbLastInquiries tbody").prepend("<tr><td>" + fullName + "</td><td>Yeni Mesaj</td><td>Şimdi</td><td><span class='badge bg-danger text-white'>Yeni</span></td></tr>");
+            $("#tbLastInquiries tbody").prepend("<tr><td>" + fullName + "</td><td>Yeni Mesaj</td><td>Şimdi</td><td><span class='badge bg-warning text-dark'>Yeni</span></td></tr>");
             ShowResult(fullName + " mesaj gönderdi");
         });
         connectionHub.on("onInquiryRead", (d) => {

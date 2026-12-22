@@ -1,3 +1,7 @@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    string Active(string name) => controller == name ? "active" : "";
+}
 <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
 
     <!-- Sidebar - Brand -->
@@ -10,7 +14,7 @@
 
     <hr class="sidebar-divider my-0">
 
-    <li class="nav-item">
+    <li class="nav-item @Active("Admin")">
         <a class="nav-link" asp-controller="Admin" asp-action="Index">
             <i class="fas fa-fw fa-tachometer-alt"></i>
             <span>Ana Sayfa</span>
@@ -20,25 +24,25 @@
     <hr class="sidebar-divider">
     <div class="sidebar-heading">İlan Yönetimi</div>
 
-    <li class="nav-item">
+    <li class="nav-item @Active("Property")">
         <a class="nav-link" asp-controller="Property" asp-action="Index">
             <i class="fas fa-fw fa-home"></i>
             <span>İlanlar</span>
         </a>
     </li>
-    <li class="nav-item">
+    <li class="nav-item @Active("Category")">
         <a class="nav-link" asp-controller="Category" asp-action="Index">
             <i class="fas fa-fw fa-list"></i>
             <span>Kategoriler</span>
         </a>
     </li>
-    <li class="nav-item">
+    <li class="nav-item @Active("Feature")">
         <a class="nav-link" asp-controller="Feature" asp-action="Index">
             <i class="fas fa-fw fa-check-square"></i>
             <span>İlan Özellikleri</span>
         </a>
     </li>
-    <li class="nav-item">
+    <li class="nav-item @Active("Inquiry")">
         <a class="nav-link" asp-controller="Inquiry" asp-action="Index">
             <i class="fas fa-fw fa-envelope"></i>
             <span>Mesajlar</span>
@@ -50,13 +54,13 @@
         <hr class="sidebar-divider">
         <div class="sidebar-heading">Üyelik</div>
 
-        <li class="nav-item">
+        <li class="nav-item @Active("User")">
             <a class="nav-link" asp-controller="User" asp-action="Index">
                 <i class="fas fa-fw fa-users"></i>
                 <span>Üyeler</span>
             </a>
         </li>
-        <li class="nav-item">
+        <li class="nav-item @Active("Role")">
             <a class="nav-link" asp-controller="Role" asp-action="Index">
                 <i class="fas fa-fw fa-user-shield"></i>
                 <span>Yetkiler</span>
