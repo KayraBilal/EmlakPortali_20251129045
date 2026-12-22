@@ -26,11 +26,15 @@ namespace EmlakPortali.Models
             var danisman = await AddUser(userManager, "danisman", "Selin Kaya", "danisman@emlakportali.com", "0544 309 13 30", "Danisman.123", "Danisman");
             var uye = await AddUser(userManager, "uye", "Emre Aydın", "uye@emlakportali.com", "0555 412 88 99", "Uye.123", "Uye");
 
-            if (await context.Categories.AnyAsync())
+            if (!await context.Categories.AnyAsync())
             {
-                return;
+                await AddSampleData(context, admin, danisman, uye);
             }
+            await AddSamplePhotos(context);
+        }
 
+        private static async Task AddSampleData(AppDbContext context, AppUser? admin, AppUser? danisman, AppUser? uye)
+        {
             var now = DateTime.Now;
 
             var categories = new List<Category>
@@ -127,6 +131,49 @@ namespace EmlakPortali.Models
             context.Inquiries.Add(new Inquiry { FullName = "Emre Aydın", Email = "uye@emlakportali.com", Phone = "0555 412 88 99", Subject = "İlan Talebi", Message = "Cumartesi günü daireyi görmeye gelebilir miyim?", PropertyId = properties[0].Id, UserId = uye?.Id, IsActive = true, Created = now.AddHours(-5), Updated = now });
             context.Inquiries.Add(new Inquiry { FullName = "Zeynep Yılmaz", Email = "zeynep@ornek.com", Phone = "0542 889 10 20", Subject = "İlan Talebi", Message = "Yıllık peşin ödemede indirim var mı?", PropertyId = properties[2].Id, IsActive = true, Created = now.AddHours(-2), Updated = now });
             context.Inquiries.Add(new Inquiry { FullName = "Murat Özkan", Email = "murat@ornek.com", Phone = "0530 912 44 55", Subject = "Genel", Message = "Bölgenizde satılık arsa portföyü var mı?", IsRead = true, IsActive = true, Created = now.AddDays(-1), Updated = now });
+            await context.SaveChangesAsync();
+        }
+
+        // ornek ilanlarin galeri fotograflari
+        private static async Task AddSamplePhotos(AppDbContext context)
+        {
+            if (await context.PropertyPhotos.AnyAsync())
+            {
+                return;
+            }
+
+            var gallery = new Dictionary<string, string[]>
+            {
+                { "EML-1001", new[] { "1502005229762-cf1b2da7c5d6", "1556911220-bff31c812dba", "1505691938895-1758d7feb511", "1552321554-5fefe8c9ef14" } },
+                { "EML-1002", new[] { "1580587771525-78b9dba3b914", "1600607687939-ce8a6c25118c", "1600566753190-17f0baa2a6c3", "1571896349842-33c89424de2d" } },
+                { "EML-1003", new[] { "1497366811353-6870744d04b2", "1497215728101-856f4ea42174", "1524758631624-e2822e304c36" } },
+                { "EML-1004", new[] { "1522708323590-d24dbb6b0267", "1484154218962-a197022b5858", "1540518614846-7eded433c457" } },
+                { "EML-1005", new[] { "1500076656116-558758c991c1" } },
+                { "EML-1006", new[] { "1499793983690-e29da59ef1c2", "1600210492486-724fe5c67fb0", "1507525428034-b723cf961d3e" } },
+                { "EML-1007", new[] { "1493809842364-78817add7ffb", "1560448204-e02f11c3d0e2", "1586023492125-27b2c045efd7" } },
+                { "EML-1008", new[] { "1600585154340-be6161a56a0c", "1600047509807-ba8f99d2cdde", "1583847268964-b28dc8f51f92", "1600573472550-8090b5e0745e" } }
+            };
+
+            var now = DateTime.Now;
+            foreach (var item in gallery)
+            {
+                var property = await context.Properties.FirstOrDefaultAsync(p => p.ListingCode == item.Key);
+                if (property == null)
+                {
+                    continue;
+                }
+                foreach (var photoId in item.Value)
+                {
+                    context.PropertyPhotos.Add(new PropertyPhoto
+                    {
+                        PropertyId = property.Id,
+                        PhotoUrl = "https://images.unsplash.com/photo-" + photoId + "?auto=format&fit=crop&w=900&q=80",
+                        IsActive = true,
+                        Created = now,
+                        Updated = now
+                    });
+                }
+            }
             await context.SaveChangesAsync();
         }
 

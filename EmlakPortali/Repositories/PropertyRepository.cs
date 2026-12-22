@@ -16,6 +16,7 @@ namespace EmlakPortali.Repositories
                 .Include(p => p.Category)
                 .Include(p => p.City)
                 .Include(p => p.District)
+                .Include(p => p.Photos)
                 .OrderByDescending(p => p.Created)
                 .ToListAsync();
         }
@@ -28,6 +29,7 @@ namespace EmlakPortali.Repositories
                 .Include(p => p.District)
                 .Include(p => p.User)
                 .Include(p => p.PropertyFeatures).ThenInclude(pf => pf.Feature)
+                .Include(p => p.Photos)
                 .FirstOrDefaultAsync(p => p.Id == id);
         }
 
@@ -49,6 +51,7 @@ namespace EmlakPortali.Repositories
                 .Include(p => p.Category)
                 .Include(p => p.City)
                 .Include(p => p.District)
+                .Include(p => p.Photos)
                 .Where(p => p.IsActive == true);
 
             if (!string.IsNullOrEmpty(model.Text))

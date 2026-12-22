@@ -15,6 +15,7 @@ namespace EmlakPortali.Repositories
                 .Include(f => f.Property).ThenInclude(p => p.City)
                 .Include(f => f.Property).ThenInclude(p => p.District)
                 .Include(f => f.Property).ThenInclude(p => p.Category)
+                .Include(f => f.Property).ThenInclude(p => p.Photos)
                 .Where(f => f.UserId == userId)
                 .OrderByDescending(f => f.Created)
                 .ToListAsync();

@@ -1,0 +1,24 @@
+@{
+    // yonetim panelinde PropertyController, uye sayfasinda MemberController kullanilir
+    var controller = ViewContext.RouteData.Values["controller"];
+}
+<script>
+    $(document).on("click", ".photo-delete", function () {
+        if (!confirm("Fotoğraf silinecek, onaylıyor musunuz?")) {
+            return;
+        }
+        var id = $(this).attr("data-id");
+        $.ajax({
+            url: "/@controller/PhotoDeleteAjax/" + id,
+            type: "POST",
+            success: function (d) {
+                if (d.status) {
+                    $("#photo_" + id).remove();
+                } else {
+                    alert(d.message);
+                }
+            },
+            error: function (e) { },
+        });
+    });
+</script>

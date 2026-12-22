@@ -88,6 +88,11 @@
         <span class="text-danger" asp-validation-for="Address"></span>
     </div>
     <div class="col-md-12 mb-3">
+        <label asp-for="PhotoFiles"></label>
+        <input asp-for="PhotoFiles" type="file" accept="image/*" multiple class="form-control" />
+        <small class="text-muted">Birden fazla fotoğraf seçebilirsiniz (en fazla 10 adet).</small>
+    </div>
+    <div class="col-md-12 mb-3">
         <label asp-for="FeatureIds"></label>
         <div class="row">
             @foreach (var feature in features)
@@ -114,6 +119,22 @@
 @if (!string.IsNullOrEmpty(Model.PhotoUrl))
 {
     <div class="mb-3">
+        <div class="small text-muted mb-1">Kapak Fotoğrafı</div>
         <img src="@Model.PhotoSrc" style="max-width:200px" class="rounded" />
+    </div>
+}
+@if (Model.Photos.Count > 0)
+{
+    <div class="mb-3">
+        <div class="small text-muted mb-1">Galeri Fotoğrafları</div>
+        <div class="d-flex flex-wrap">
+            @foreach (var photo in Model.Photos)
+            {
+                <div class="position-relative mr-2 me-2 mb-2" id="photo_@photo.Id">
+                    <img src="@photo.PhotoSrc" class="rounded" style="width:140px;height:100px;object-fit:cover" />
+                    <button type="button" class="btn btn-danger btn-sm position-absolute photo-delete" style="top:4px;right:4px" data-id="@photo.Id" title="Sil">&times;</button>
+                </div>
+            }
+        </div>
     </div>
 }

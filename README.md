@@ -10,9 +10,9 @@
 
 Satılık ve kiralık gayrimenkul ilanlarının yayınlandığı bir ilan sitesi. Projede üç bölüm var:
 
-**Site (ziyaretçi tarafı):** Ana sayfada vitrin ilanları, kategoriler ve son eklenen ilanlar listeleniyor. İlanlar sayfasında ilan tipi, kategori, il, ilçe, oda sayısı ve fiyat aralığına göre filtreleme ve sıralama yapılabiliyor. İlan detay sayfasında ilanın bilgileri, özellikleri ve benzer ilanlar görünüyor; buradan ilan sahibine mesaj gönderilebiliyor. Ayrıca Hakkımızda ve İletişim sayfaları var.
+**Site (ziyaretçi tarafı):** Ana sayfada vitrin ilanları, kategoriler ve son eklenen ilanlar listeleniyor. İlanlar sayfasında ilan tipi, kategori, il, ilçe, oda sayısı ve fiyat aralığına göre filtreleme ve sıralama yapılabiliyor. İlan detay sayfasında ilanın fotoğraf galerisi, bilgileri, özellikleri ve benzer ilanlar görünüyor; buradan ilan sahibine mesaj gönderilebiliyor. Ayrıca Hakkımızda ve İletişim sayfaları var.
 
-**Üye sayfaları:** Siteye kayıt olan kullanıcı ilanları favorilerine ekleyebiliyor, kendi ilanını verebiliyor, ilanlarını düzenleyip silebiliyor ve gönderdiği mesajları görebiliyor. Üyelerin verdiği ilanlar önce pasif olarak kaydediliyor, yönetici veya danışman onayladıktan sonra sitede görünüyor. Profil sayfasından bilgiler, fotoğraf ve parola değiştirilebiliyor.
+**Üye sayfaları:** Siteye kayıt olan kullanıcı ilanları favorilerine ekleyebiliyor, kendi ilanını fotoğraflarıyla birlikte verebiliyor, ilanlarını düzenleyip silebiliyor ve gönderdiği mesajları görebiliyor. Üyelerin verdiği ilanlar önce pasif olarak kaydediliyor, yönetici veya danışman onayladıktan sonra sitede görünüyor. Profil sayfasından bilgiler, fotoğraf ve parola değiştirilebiliyor.
 
 **Yönetim paneli:** SB Admin 2 teması kullanıldı. Panelde ilan, kategori, ilan özelliği, mesaj, üye ve yetki yönetimi yapılıyor. Ana sayfada özet kartları, son gelen mesajlar ve kategorilere göre ilan sayısı grafiği var.
 
@@ -43,6 +43,7 @@ Siteden kayıt olan kullanıcıya otomatik olarak Uye yetkisi veriliyor. Parola 
 
 - İlan Özellikleri sayfasında ekleme, düzenleme, silme ve listeleme (sayfa yenilenmeden)
 - İlan listesinde aktif/pasif ve vitrin butonları
+- İlan düzenleme sayfasında galeri fotoğraflarını silme
 - Mesajlar sayfasında okundu/okunmadı işaretleme
 - İlan formlarında ve aramada il seçilince ilçelerin gelmesi
 - Sitede ilan kartlarındaki favori butonu
@@ -67,9 +68,13 @@ EmlakPortali
 └── wwwroot         css, js, sbadmin, userPhotos, propertyPhotos
 ```
 
+## Fotoğraflar
+
+Her ilanın bir kapak fotoğrafı ve en fazla 10 galeri fotoğrafı olabiliyor. Galeri fotoğrafları `PropertyPhotos` tablosunda tutuluyor, yüklenen dosyalar `wwwroot/propertyPhotos` klasörüne kaydediliyor. İlan detay sayfasında fotoğraflar kaydırmalı galeri (carousel) olarak gösteriliyor.
+
 ## Veritabanı Tabloları
 
-Categories, Cities, Districts, Features, Properties, PropertyFeatures, Inquiries, Favorites ve Identity tabloları (AspNetUsers, AspNetRoles, AspNetUserRoles ...).
+Categories, Cities, Districts, Features, Properties, PropertyFeatures, PropertyPhotos, Inquiries, Favorites ve Identity tabloları (AspNetUsers, AspNetRoles, AspNetUserRoles ...).
 
 ## Çalıştırma
 
@@ -77,7 +82,7 @@ Categories, Cities, Districts, Features, Properties, PropertyFeatures, Inquiries
 2. Bağlantı cümlesi `appsettings.json` içinde `sqlCon` adıyla duruyor. Varsayılan olarak LocalDB kullanılıyor, gerekirse kendi SQL Server adınızı yazın.
 3. Projeyi çalıştırın. Uygulama ilk açılışta migration'ı uygulayıp veritabanını (`EmlakPortaliDB`) oluşturuyor ve örnek verileri ekliyor. İsterseniz Package Manager Console'dan `Update-Database` komutuyla da oluşturabilirsiniz.
 
-Örnek veriler: 5 kategori, 5 il ve ilçeleri, 9 ilan özelliği, 8 ilan, birkaç mesaj ve favori.
+Örnek veriler: 5 kategori, 5 il ve ilçeleri, 9 ilan özelliği, galeri fotoğraflarıyla birlikte 8 ilan, birkaç mesaj ve favori.
 
 ## Deneme Hesapları
 

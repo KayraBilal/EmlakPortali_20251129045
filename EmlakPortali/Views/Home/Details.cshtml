@@ -4,6 +4,7 @@
     var similar = ViewBag.Similar as List<PropertyModel>;
     InquiryModel inquiry = ViewBag.Inquiry;
     bool isFavorite = ViewBag.IsFavorite;
+    var photos = Model.Photos;
 }
 @model PropertyModel
 
@@ -26,7 +27,43 @@
 
     <div class="row">
         <div class="col-lg-8 mb-4">
-            <img src="@Model.PhotoSrc" class="detail-photo rounded shadow-sm mb-3" alt="@Model.Title" />
+            <div id="gallery" class="carousel slide mb-2 shadow-sm" data-bs-ride="false">
+                <div class="carousel-inner rounded">
+                    <div class="carousel-item active">
+                        <img src="@Model.PhotoSrc" class="detail-photo" alt="@Model.Title" />
+                    </div>
+                    @foreach (var photo in photos)
+                    {
+                        <div class="carousel-item">
+                            <img src="@photo.PhotoSrc" class="detail-photo" alt="@Model.Title" />
+                        </div>
+                    }
+                </div>
+                @if (photos.Count > 0)
+                {
+                    <button class="carousel-control-prev" type="button" data-bs-target="#gallery" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon"></span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#gallery" data-bs-slide="next">
+                        <span class="carousel-control-next-icon"></span>
+                    </button>
+                    <span class="badge bg-dark position-absolute bottom-0 end-0 m-2" id="photoNumber">1 / @(photos.Count + 1)</span>
+                }
+            </div>
+            @if (photos.Count > 0)
+            {
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                    <img src="@Model.PhotoSrc" class="gallery-thumb rounded active" data-bs-target="#gallery" data-bs-slide-to="0" />
+                    @for (int i = 0; i < photos.Count; i++)
+                    {
+                        <img src="@photos[i].PhotoSrc" class="gallery-thumb rounded" data-bs-target="#gallery" data-bs-slide-to="@(i + 1)" />
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="mb-3"></div>
+            }
 
             <div class="card shadow-sm mb-3">
                 <div class="card-body">
@@ -120,3 +157,14 @@
         </div>
     }
 </div>
+
+@section Scripts{
+    <script>
+        // galeride fotograf degisince alttaki kucuk resmi ve sayaci guncelle
+        $("#gallery").on("slid.bs.carousel", function (e) {
+            $(".gallery-thumb").removeClass("active");
+            $(".gallery-thumb").eq(e.to).addClass("active");
+            $("#photoNumber").text((e.to + 1) + " / " + $(".gallery-thumb").length);
+        });
+    </script>
+}

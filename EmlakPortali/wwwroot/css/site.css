@@ -54,3 +54,17 @@ main {
 select.form-control {
     appearance: auto;
 }
+
+.gallery-thumb {
+    width: 90px;
+    height: 64px;
+    object-fit: cover;
+    cursor: pointer;
+    opacity: .6;
+    border: 2px solid transparent;
+}
+
+    .gallery-thumb.active {
+        opacity: 1;
+        border-color: #198754;
+    }

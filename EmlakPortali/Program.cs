@@ -17,6 +17,7 @@ builder.Services.AddScoped<CityRepository>();
 builder.Services.AddScoped<DistrictRepository>();
 builder.Services.AddScoped<FeatureRepository>();
 builder.Services.AddScoped<PropertyRepository>();
+builder.Services.AddScoped<PropertyPhotoRepository>();
 builder.Services.AddScoped<InquiryRepository>();
 builder.Services.AddScoped<FavoriteRepository>();
 builder.Services.AddScoped(typeof(GenericRepository<>));

@@ -29,5 +29,6 @@
         public AppUser User { get; set; }
 
         public List<PropertyFeature> PropertyFeatures { get; set; }
+        public List<PropertyPhoto> Photos { get; set; }
     }
 }

@@ -445,6 +445,37 @@ namespace EmlakPortali.Migrations
                     b.ToTable("PropertyFeatures");
                 });
 
+            modelBuilder.Entity("EmlakPortali.Models.PropertyPhoto", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("Created")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("PhotoUrl")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("PropertyId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("Updated")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PropertyId");
+
+                    b.ToTable("PropertyPhotos");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.Property<int>("Id")
@@ -651,6 +682,17 @@ namespace EmlakPortali.Migrations
                     b.Navigation("Property");
                 });
 
+            modelBuilder.Entity("EmlakPortali.Models.PropertyPhoto", b =>
+                {
+                    b.HasOne("EmlakPortali.Models.Property", "Property")
+                        .WithMany("Photos")
+                        .HasForeignKey("PropertyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Property");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("EmlakPortali.Models.AppRole", null)
@@ -714,6 +756,8 @@ namespace EmlakPortali.Migrations
 
             modelBuilder.Entity("EmlakPortali.Models.Property", b =>
                 {
+                    b.Navigation("Photos");
+
                     b.Navigation("PropertyFeatures");
                 });
 #pragma warning restore 612, 618

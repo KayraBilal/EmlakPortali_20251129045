@@ -51,8 +51,13 @@ namespace EmlakPortali.ViewModels
         [Display(Name = "Fotoğraf")]
         public string? PhotoUrl { get; set; }
 
-        [Display(Name = "Fotoğraf")]
+        [Display(Name = "Kapak Fotoğrafı")]
         public IFormFile? PhotoFile { get; set; }
+
+        [Display(Name = "Galeri Fotoğrafları")]
+        public List<IFormFile>? PhotoFiles { get; set; }
+
+        public List<PropertyPhotoModel> Photos { get; set; } = new List<PropertyPhotoModel>();
 
         [Display(Name = "Vitrinde Göster")]
         public bool IsFeatured { get; set; }

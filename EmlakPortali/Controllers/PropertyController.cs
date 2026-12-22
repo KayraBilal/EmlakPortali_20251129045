@@ -17,6 +17,7 @@ namespace EmlakPortali.Controllers
     public class PropertyController : Controller
     {
         private readonly PropertyRepository _propertyRepository;
+        private readonly PropertyPhotoRepository _propertyPhotoRepository;
         private readonly CategoryRepository _categoryRepository;
         private readonly CityRepository _cityRepository;
         private readonly DistrictRepository _districtRepository;
@@ -28,9 +29,10 @@ namespace EmlakPortali.Controllers
         private readonly IHubContext<GeneralHub> _generalHub;
         ResultModel resultModel = new ResultModel();
 
-        public PropertyController(PropertyRepository propertyRepository, CategoryRepository categoryRepository, CityRepository cityRepository, DistrictRepository districtRepository, FeatureRepository featureRepository, UserManager<AppUser> userManager, IMapper mapper, INotyfService notyf, IFileProvider fileProvider, IHubContext<GeneralHub> generalHub)
+        public PropertyController(PropertyRepository propertyRepository, PropertyPhotoRepository propertyPhotoRepository, CategoryRepository categoryRepository, CityRepository cityRepository, DistrictRepository districtRepository, FeatureRepository featureRepository, UserManager<AppUser> userManager, IMapper mapper, INotyfService notyf, IFileProvider fileProvider, IHubContext<GeneralHub> generalHub)
         {
             _propertyRepository = propertyRepository;
+            _propertyPhotoRepository = propertyPhotoRepository;
             _categoryRepository = categoryRepository;
             _cityRepository = cityRepository;
             _districtRepository = districtRepository;
@@ -83,6 +85,7 @@ namespace EmlakPortali.Controllers
             property.Updated = DateTime.Now;
             await _propertyRepository.AddAsync(property);
             await _propertyRepository.UpdateFeaturesAsync(property.Id, model.FeatureIds);
+            await SaveGallery(property.Id, model.PhotoFiles);
 
             int propCount = _propertyRepository.Where(p => p.IsActive == true).Count();
             await _generalHub.Clients.All.SendAsync("onPropertyAdd", propCount, property.Title);
@@ -109,6 +112,7 @@ namespace EmlakPortali.Controllers
             if (!ModelState.IsValid)
             {
                 await FillLists(model.CityId);
+                model.Photos = _mapper.Map<List<PropertyPhotoModel>>(_propertyPhotoRepository.Where(p => p.PropertyId == model.Id).ToList());
                 return View(model);
             }
             var property = await _propertyRepository.GetByIdAsync(model.Id);
@@ -134,6 +138,7 @@ namespace EmlakPortali.Controllers
             property.Updated = DateTime.Now;
             await _propertyRepository.UpdateAsync(property);
             await _propertyRepository.UpdateFeaturesAsync(property.Id, model.FeatureIds);
+            await SaveGallery(property.Id, model.PhotoFiles);
 
             _notyf.Success("İlan Güncellendi...");
             return RedirectToAction("Index");
@@ -199,6 +204,25 @@ namespace EmlakPortali.Controllers
             return Json(resultModel);
         }
 
+        // ilan duzenleme sayfasindaki galeri fotografini silme
+        [HttpPost]
+        public async Task<IActionResult> PhotoDeleteAjax(int id)
+        {
+            var photo = await _propertyPhotoRepository.GetByIdAsync(id);
+            if (photo == null)
+            {
+                resultModel.Status = false;
+                resultModel.Message = "Kayıt Bulunamadı!";
+                return Json(resultModel);
+            }
+            await _propertyPhotoRepository.DeleteAsync(id);
+            DeletePhotoFile(photo.PhotoUrl);
+
+            resultModel.Status = true;
+            resultModel.Message = "Fotoğraf Silindi";
+            return Json(resultModel);
+        }
+
         private async Task FillLists(int cityId)
         {
             var categories = await _categoryRepository.GetAllAsync();
@@ -226,6 +250,46 @@ namespace EmlakPortali.Controllers
             using var stream = new FileStream(photoPath, FileMode.Create);
             photoFile.CopyTo(stream);
             return filename;
+        }
+
+        // galeri fotograflari, bir ilana en fazla 10 adet
+        private async Task SaveGallery(int propertyId, List<IFormFile>? photoFiles)
+        {
+            if (photoFiles == null)
+            {
+                return;
+            }
+            int photoCount = _propertyPhotoRepository.Where(p => p.PropertyId == propertyId).Count();
+            foreach (var photoFile in photoFiles.Where(f => f.ContentType.StartsWith("image/")))
+            {
+                if (photoCount >= 10)
+                {
+                    _notyf.Warning("Bir ilana en fazla 10 galeri fotoğrafı eklenebilir!");
+                    break;
+                }
+                var photo = new PropertyPhoto();
+                photo.PropertyId = propertyId;
+                photo.PhotoUrl = SavePhoto(photoFile);
+                photo.IsActive = true;
+                photo.Created = DateTime.Now;
+                photo.Updated = DateTime.Now;
+                await _propertyPhotoRepository.AddAsync(photo);
+                photoCount++;
+            }
+        }
+
+        private void DeletePhotoFile(string photoUrl)
+        {
+            if (string.IsNullOrEmpty(photoUrl) || photoUrl.StartsWith("http") || photoUrl == "no-photo.svg")
+            {
+                return;
+            }
+            var rootFolder = _fileProvider.GetDirectoryContents("wwwroot");
+            var photoPath = Path.Combine(rootFolder.First(x => x.Name == "propertyPhotos").PhysicalPath, photoUrl);
+            if (System.IO.File.Exists(photoPath))
+            {
+                System.IO.File.Delete(photoPath);
+            }
         }
     }
 }

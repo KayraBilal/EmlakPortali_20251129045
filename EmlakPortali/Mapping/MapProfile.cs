@@ -11,6 +11,7 @@ namespace EmlakPortali.Mapping
             CreateMap<Category, CategoryModel>().ReverseMap();
             CreateMap<Feature, FeatureModel>().ReverseMap();
             CreateMap<Property, PropertyModel>();
+            CreateMap<PropertyPhoto, PropertyPhotoModel>();
             CreateMap<Inquiry, InquiryModel>();
 
             // model -> entity donusumunde iliskili tablolar bos gelmesin diye
@@ -19,7 +20,8 @@ namespace EmlakPortali.Mapping
                 .ForMember(d => d.City, o => o.Ignore())
                 .ForMember(d => d.District, o => o.Ignore())
                 .ForMember(d => d.User, o => o.Ignore())
-                .ForMember(d => d.PropertyFeatures, o => o.Ignore());
+                .ForMember(d => d.PropertyFeatures, o => o.Ignore())
+                .ForMember(d => d.Photos, o => o.Ignore());
             CreateMap<InquiryModel, Inquiry>()
                 .ForMember(d => d.Property, o => o.Ignore())
                 .ForMember(d => d.User, o => o.Ignore());

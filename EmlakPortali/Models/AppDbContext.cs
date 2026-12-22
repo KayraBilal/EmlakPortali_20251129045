@@ -11,6 +11,7 @@ namespace EmlakPortali.Models
         public DbSet<Feature> Features { get; set; }
         public DbSet<Property> Properties { get; set; }
         public DbSet<PropertyFeature> PropertyFeatures { get; set; }
+        public DbSet<PropertyPhoto> PropertyPhotos { get; set; }
         public DbSet<Inquiry> Inquiries { get; set; }
         public DbSet<Favorite> Favorites { get; set; }
 
@@ -29,6 +30,8 @@ namespace EmlakPortali.Models
             modelBuilder.Entity<Property>().HasOne(p => p.City).WithMany().HasForeignKey(p => p.CityId).OnDelete(DeleteBehavior.Restrict);
             modelBuilder.Entity<Property>().HasOne(p => p.District).WithMany().HasForeignKey(p => p.DistrictId).OnDelete(DeleteBehavior.Restrict);
             modelBuilder.Entity<Property>().HasOne(p => p.User).WithMany().HasForeignKey(p => p.UserId).OnDelete(DeleteBehavior.SetNull);
+
+            modelBuilder.Entity<PropertyPhoto>().HasOne(p => p.Property).WithMany(p => p.Photos).HasForeignKey(p => p.PropertyId).OnDelete(DeleteBehavior.Cascade);
 
             modelBuilder.Entity<Inquiry>().HasOne(i => i.Property).WithMany().HasForeignKey(i => i.PropertyId).OnDelete(DeleteBehavior.Cascade);
             modelBuilder.Entity<Inquiry>().HasOne(i => i.User).WithMany().HasForeignKey(i => i.UserId).OnDelete(DeleteBehavior.SetNull);
