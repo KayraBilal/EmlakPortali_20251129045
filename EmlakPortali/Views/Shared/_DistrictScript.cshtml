@@ -1,0 +1,21 @@
+<script>
+    // il secilince ilceleri getir
+    $("#cbCity").change(function () {
+        var cityId = $(this).val();
+        $("#cbDistrict").empty().append("<option value='0'>Seçiniz</option>");
+        if (cityId == 0) {
+            return;
+        }
+        $.ajax({
+            url: "/Home/DistrictListAjax",
+            type: "GET",
+            data: { cityId: cityId },
+            success: function (d) {
+                $.each(d, function (i, item) {
+                    $("#cbDistrict").append("<option value='" + item.id + "'>" + item.name + "</option>");
+                });
+            },
+            error: function (e) { },
+        });
+    });
+</script>

@@ -1,0 +1,22 @@
+@{
+    ViewData["Title"] = "Kategori Ekle";
+    Layout = "_LayoutAdmin";
+}
+@model CategoryModel
+@section CardHeader{
+    <span>Kategori Ekle</span>
+}
+<div class="row">
+    <div class="col-md-4">
+        <form asp-controller="Category" asp-action="Add" method="post">
+            <partial name="_Form" model="Model" />
+            <div class="mb-2">
+                <input type="submit" value="Kaydet" class="btn btn-primary btn-sm" />
+                <a asp-action="Index" class="btn btn-secondary btn-sm">Vazgeç</a>
+            </div>
+        </form>
+    </div>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

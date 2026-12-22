@@ -1,0 +1,18 @@
+@{
+    ViewData["Title"] = "İlan Düzenle";
+    Layout = "_LayoutAdmin";
+    ViewBag.IsAdminForm = true;
+}
+@model PropertyModel
+@section CardHeader{
+    <span>İlan Düzenle - @Model.ListingCode</span>
+}
+<form asp-controller="Property" asp-action="Update" method="post" enctype="multipart/form-data">
+    <partial name="_PropertyForm" model="Model" />
+    <input type="submit" value="Kaydet" class="btn btn-primary btn-sm" />
+    <a asp-action="Index" class="btn btn-secondary btn-sm">Vazgeç</a>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <partial name="_DistrictScript" />
+}

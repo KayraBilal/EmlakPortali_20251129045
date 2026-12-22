@@ -1,0 +1,31 @@
+@{
+    ViewData["Title"] = "Oturum Aç";
+    Layout = "_LayoutAccount";
+}
+@model LoginModel
+
+<div class="text-center">
+    <h1 class="h4 text-gray-900 mb-4">Üye Giriş Ekranı</h1>
+</div>
+<form class="user" asp-action="Login" method="post">
+    <input type="hidden" asp-for="ReturnUrl" />
+    <div class="form-group">
+        <input class="form-control form-control-user" asp-for="UserName" placeholder="Kullanıcı Adı">
+        <span class="text-danger small" asp-validation-for="UserName"></span>
+    </div>
+    <div class="form-group">
+        <input type="password" class="form-control form-control-user" asp-for="Password" placeholder="Parola">
+        <span class="text-danger small" asp-validation-for="Password"></span>
+    </div>
+    <div class="form-group">
+        <div class="custom-control custom-checkbox small">
+            <input type="checkbox" class="custom-control-input" asp-for="KeepMe">
+            <label class="custom-control-label" asp-for="KeepMe"></label>
+        </div>
+    </div>
+    <input type="submit" class="btn btn-primary btn-user btn-block" value="Oturum Aç" />
+</form>
+<hr>
+<div class="text-center">
+    <a class="small" asp-action="Register">Hesabınız yok mu? Yeni Kayıt</a>
+</div>

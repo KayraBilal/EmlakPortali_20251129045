@@ -1,0 +1,61 @@
+@{
+    ViewData["Title"] = "Üye Yetkileri";
+    Layout = "_LayoutAdmin";
+}
+@model List<UserRoleModel>
+@section CardHeader{
+    <span>@ViewBag.FullName - Yetkiler</span>
+}
+<div class="row">
+    <div class="col-md-6">
+        <h5>Sahip Olduğu Yetkiler</h5>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Yetki</th>
+                    <th>İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    @if (item.IsInRole)
+                    {
+                        <tr>
+                            <td>@item.RoleName</td>
+                            <td>
+                                <a asp-action="UserRoleDelete" class="btn btn-danger btn-sm" asp-route-id="@item.RoleId" asp-route-userId="@item.UserId">Yetki Kaldır</a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="col-md-6">
+        <h5>Eklenebilecek Yetkiler</h5>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Yetki</th>
+                    <th>İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    @if (!item.IsInRole)
+                    {
+                        <tr>
+                            <td>@item.RoleName</td>
+                            <td>
+                                <a asp-action="UserRoleAdd" class="btn btn-primary btn-sm" asp-route-id="@item.RoleId" asp-route-userId="@item.UserId">Yetki Ekle</a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+<a asp-action="Index" class="btn btn-secondary btn-sm">Üyelere Dön</a>

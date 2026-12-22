@@ -1,0 +1,13 @@
+@{
+    ViewData["Title"] = "Yetkisiz Erişim";
+    Layout = "_LayoutAccount";
+}
+<div class="text-center">
+    <div class="error mx-auto" data-text="403" style="font-size:5rem">403</div>
+    <p class="lead text-gray-800 mb-3">Yetkisiz Erişim</p>
+    <p class="text-gray-500 mb-0">Bu sayfayı görüntülemek için yetkiniz bulunmamaktadır.</p>
+    @if (!User.Identity.IsAuthenticated)
+    {
+        <a asp-action="Login" class="btn btn-primary btn-sm mt-3">Oturum Aç</a>
+    }
+</div>

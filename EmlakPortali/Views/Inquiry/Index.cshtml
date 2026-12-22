@@ -1,0 +1,79 @@
+@{
+    ViewData["Title"] = "Mesajlar";
+    Layout = "_LayoutAdmin";
+}
+@model List<InquiryModel>
+@section CardHeader{
+    <span>Gelen Mesajlar</span>
+}
+<div id="divResult"></div>
+<div class="table-responsive">
+    <table class="table table-sm">
+        <thead>
+            <tr>
+                <th>Tarih</th>
+                <th>Adı Soyadı</th>
+                <th>İletişim</th>
+                <th>İlan / Konu</th>
+                <th>Mesaj</th>
+                <th>Durumu</th>
+                <th>Sil</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="text-nowrap">@item.Created.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>@item.FullName</td>
+                    <td><small>@item.Email<br />@item.Phone</small></td>
+                    <td>
+                        @if (item.PropertyId != null)
+                        {
+                            <a asp-controller="Property" asp-action="Details" asp-route-id="@item.PropertyId">@item.PropertyListingCode</a>
+                        }
+                        else
+                        {
+                            @item.Subject
+                        }
+                    </td>
+                    <td>@item.Message</td>
+                    <td>
+                        <button class="btn btn-sm read @(item.IsRead ? "btn-success" : "btn-danger")" data-id="@item.Id">
+                            @(item.IsRead ? "Okundu" : "Yeni")
+                        </button>
+                    </td>
+                    <td><a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger btn-sm">Sil</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts{
+    <script>
+        $(document).on("click", ".read", function () {
+            var btn = $(this);
+            $.ajax({
+                url: "/Inquiry/ReadAjax/" + btn.attr("data-id"),
+                type: "POST",
+                success: function (d) {
+                    if (d.status) {
+                        if (btn.hasClass("btn-danger")) {
+                            btn.removeClass("btn-danger").addClass("btn-success").html("Okundu");
+                        } else {
+                            btn.removeClass("btn-success").addClass("btn-danger").html("Yeni");
+                        }
+                    }
+                    $("#divResult")
+                        .show()
+                        .removeClass()
+                        .addClass(d.status ? "alert alert-success" : "alert alert-danger")
+                        .html(d.message)
+                        .fadeOut(3000);
+                },
+                error: function (e) { },
+            });
+        });
+    </script>
+}

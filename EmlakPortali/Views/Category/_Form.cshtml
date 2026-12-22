@@ -1,0 +1,20 @@
+@model CategoryModel
+<div class="mb-2">
+    <label asp-for="Name"></label>
+    <input asp-for="Name" class="form-control" />
+    <span class="text-danger" asp-validation-for="Name"></span>
+</div>
+<div class="mb-2">
+    <label asp-for="Description"></label>
+    <textarea asp-for="Description" class="form-control" rows="2"></textarea>
+</div>
+<div class="mb-2">
+    <label asp-for="Icon"></label>
+    <input asp-for="Icon" class="form-control" />
+    <small class="text-muted">Sitede görünen Bootstrap Icons sınıfı (örn: bi-house, bi-building, bi-shop)</small>
+    <span class="text-danger" asp-validation-for="Icon"></span>
+</div>
+<div class="mb-2">
+    <input asp-for="IsActive" class="form-check-inline" />
+    <label asp-for="IsActive"></label>
+</div>

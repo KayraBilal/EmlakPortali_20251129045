@@ -1,0 +1,119 @@
+@model PropertyModel
+@{
+    var rooms = new[] { "1+0", "1+1", "2+1", "3+1", "4+1", "5+1", "5+2", "6+1", "Arsa" };
+    var features = ViewBag.Features as List<FeatureModel>;
+    // uye panelinde vitrin/aktif secenekleri gosterilmez
+    bool isAdmin = ViewBag.IsAdminForm ?? false;
+}
+<input type="hidden" asp-for="Id" />
+<input type="hidden" asp-for="PhotoUrl" />
+<div class="row">
+    <div class="col-md-8 mb-3">
+        <label asp-for="Title"></label>
+        <input asp-for="Title" class="form-control" />
+        <span class="text-danger" asp-validation-for="Title"></span>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label asp-for="CategoryId"></label>
+        <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-control">
+            <option value="0">Seçiniz</option>
+        </select>
+        <span class="text-danger" asp-validation-for="CategoryId"></span>
+    </div>
+    <div class="col-md-12 mb-3">
+        <label asp-for="Description"></label>
+        <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+        <span class="text-danger" asp-validation-for="Description"></span>
+    </div>
+    <div class="col-md-3 mb-3">
+        <label asp-for="ListingType"></label>
+        <select asp-for="ListingType" class="form-control">
+            <option>Satılık</option>
+            <option>Kiralık</option>
+        </select>
+    </div>
+    <div class="col-md-3 mb-3">
+        <label asp-for="Price"></label>
+        <input asp-for="Price" asp-format="{0:0}" class="form-control" type="number" min="1" step="1" />
+        <span class="text-danger" asp-validation-for="Price"></span>
+    </div>
+    <div class="col-md-3 mb-3">
+        <label asp-for="SquareMeters"></label>
+        <input asp-for="SquareMeters" class="form-control" type="number" min="1" />
+        <span class="text-danger" asp-validation-for="SquareMeters"></span>
+    </div>
+    <div class="col-md-3 mb-3">
+        <label asp-for="RoomCount"></label>
+        <select asp-for="RoomCount" class="form-control">
+            @foreach (var r in rooms)
+            {
+                <option>@r</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-3 mb-3">
+        <label asp-for="BuildingAge"></label>
+        <input asp-for="BuildingAge" class="form-control" type="number" min="0" />
+        <span class="text-danger" asp-validation-for="BuildingAge"></span>
+    </div>
+    <div class="col-md-3 mb-3">
+        <label asp-for="FloorNumber"></label>
+        <input asp-for="FloorNumber" class="form-control" />
+    </div>
+    <div class="col-md-3 mb-3">
+        <label asp-for="HeatingType"></label>
+        <input asp-for="HeatingType" class="form-control" placeholder="Kombi, Merkezi..." />
+    </div>
+    <div class="col-md-3 mb-3">
+        <label asp-for="PhotoFile"></label>
+        <input asp-for="PhotoFile" type="file" accept="image/*" class="form-control" />
+    </div>
+    <div class="col-md-3 mb-3">
+        <label asp-for="CityId"></label>
+        <select asp-for="CityId" asp-items="ViewBag.Cities" class="form-control" id="cbCity">
+            <option value="0">Seçiniz</option>
+        </select>
+        <span class="text-danger" asp-validation-for="CityId"></span>
+    </div>
+    <div class="col-md-3 mb-3">
+        <label asp-for="DistrictId"></label>
+        <select asp-for="DistrictId" asp-items="ViewBag.Districts" class="form-control" id="cbDistrict">
+            <option value="0">Seçiniz</option>
+        </select>
+        <span class="text-danger" asp-validation-for="DistrictId"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="Address"></label>
+        <input asp-for="Address" class="form-control" />
+        <span class="text-danger" asp-validation-for="Address"></span>
+    </div>
+    <div class="col-md-12 mb-3">
+        <label asp-for="FeatureIds"></label>
+        <div class="row">
+            @foreach (var feature in features)
+            {
+                <div class="col-md-3">
+                    <label class="font-weight-normal fw-normal">
+                        <input type="checkbox" name="FeatureIds" value="@feature.Id" @(Model.FeatureIds.Contains(feature.Id) ? "checked" : "") />
+                        @feature.Name
+                    </label>
+                </div>
+            }
+        </div>
+    </div>
+    @if (isAdmin)
+    {
+        <div class="col-md-12 mb-3">
+            <input asp-for="IsActive" class="form-check-inline" />
+            <label asp-for="IsActive" class="mr-3"></label>
+            <input asp-for="IsFeatured" class="form-check-inline" />
+            <label asp-for="IsFeatured"></label>
+        </div>
+    }
+</div>
+@if (!string.IsNullOrEmpty(Model.PhotoUrl))
+{
+    <div class="mb-3">
+        <img src="@Model.PhotoSrc" style="max-width:200px" class="rounded" />
+    </div>
+}

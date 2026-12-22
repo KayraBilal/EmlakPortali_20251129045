@@ -1,0 +1,102 @@
+@{
+    ViewData["Title"] = "İlanlar";
+    Layout = "_LayoutAdmin";
+}
+@model List<PropertyModel>
+@section CardHeader{
+    <span>İlanlar</span>
+}
+<a asp-action="Add" asp-controller="Property" class="btn btn-primary btn-sm mb-2">Ekle</a>
+<div id="divResult"></div>
+<div class="table-responsive">
+    <table class="table table-sm">
+        <thead>
+            <tr>
+                <th>Fotoğraf</th>
+                <th>İlan No</th>
+                <th>Başlık</th>
+                <th>Kategori</th>
+                <th>İl / İlçe</th>
+                <th>Fiyat</th>
+                <th>Durumu</th>
+                <th>Vitrin</th>
+                <th>İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td><img src="@item.PhotoSrc" style="width:70px;height:50px;object-fit:cover" class="rounded" /></td>
+                    <td>@item.ListingCode</td>
+                    <td>@item.Title</td>
+                    <td>@item.CategoryName</td>
+                    <td>@item.CityName / @item.DistrictName</td>
+                    <td>@item.Price.ToString("N0") TL <small class="text-muted">(@item.ListingType)</small></td>
+                    <td>
+                        <button class="btn btn-sm status @(item.IsActive ? "btn-success" : "btn-secondary")" data-id="@item.Id">
+                            @(item.IsActive ? "Yayında" : "Pasif")
+                        </button>
+                    </td>
+                    <td>
+                        <button class="btn btn-sm featured @(item.IsFeatured ? "btn-warning" : "btn-outline-warning")" data-id="@item.Id">
+                            <i class="fas fa-star"></i>
+                        </button>
+                    </td>
+                    <td class="text-nowrap">
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm">Detay</a>
+                        <a asp-action="Update" asp-route-id="@item.Id" class="btn btn-primary btn-sm">Düzenle</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Sil</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts{
+    <script>
+        function ShowResult(d) {
+            $("#divResult")
+                .show()
+                .removeClass()
+                .addClass(d.status ? "alert alert-success" : "alert alert-danger")
+                .html(d.message)
+                .fadeOut(3000);
+        }
+
+        $(document).on("click", ".status", function () {
+            var btn = $(this);
+            $.ajax({
+                url: "/Property/StatusAjax/" + btn.attr("data-id"),
+                type: "POST",
+                success: function (d) {
+                    if (d.status) {
+                        if (btn.hasClass("btn-success")) {
+                            btn.removeClass("btn-success").addClass("btn-secondary").html("Pasif");
+                        } else {
+                            btn.removeClass("btn-secondary").addClass("btn-success").html("Yayında");
+                        }
+                    }
+                    ShowResult(d);
+                },
+                error: function (e) { },
+            });
+        });
+
+        $(document).on("click", ".featured", function () {
+            var btn = $(this);
+            $.ajax({
+                url: "/Property/FeaturedAjax/" + btn.attr("data-id"),
+                type: "POST",
+                success: function (d) {
+                    if (d.status) {
+                        btn.toggleClass("btn-warning btn-outline-warning");
+                    }
+                    ShowResult(d);
+                },
+                error: function (e) { },
+            });
+        });
+    </script>
+}
